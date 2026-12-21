@@ -1,0 +1,33 @@
+{
+  "episodes": [
+    {
+      "n": 1,
+      "title": "पहली बार गांव का टैक्सी",
+      "summary": "The family arrives in Rampura by taxi, meets Dadi, explores the bustling haat, enjoys mangoes, discovers the upcoming Holi, bonds under the banyan tree, and finds a mysterious old key.",
+      "hook": "Will the key unlock a secret that changes their life in Rampura?",
+      "date": "2026-12-21",
+      "words": 222,
+      "links": {
+        "youtube": "https://youtu.be/54jcA5ayYcs",
+        "instagram": "https://www.instagram.com/reel/18191058082425759",
+        "threads": "https://www.threads.com/@gavmegora/post/DhN-cILwRA7",
+        "facebook": "https://www.facebook.com/1039317621935596"
+      }
+    }
+  ],
+  "arc": [
+    "Michael attempts to fix the leaky roof, but his DIY methods cause a hilarious water flood that brings the whole village together to help.",
+    "Emma volunteers at the local school and accidentally signs the kids up for the upcoming Holi festival, leading to a colorful lesson in tradition.",
+    "The family tries cooking on the chulha for the first time, and a burnt roti sparks a friendly cooking competition with the neighbor's aunt.",
+    "Michael is invited to the village panchayat meeting and mistakenly thinks it's a formal interview, resulting in a heartfelt speech about community.",
+    "The kids befriend a mischievous goat named Gopal, whose escape causes a chase through the fields and teaches the family about rural chores.",
+    "A sudden monsoon storm forces the family to shelter in the haveli’s courtyard, where stories of the grandfather’s past are shared by the elders.",
+    "Emma organizes a potluck dinner for the villagers, but misreads the invitation and prepares a Western menu, leading to a delightful food fusion.",
+    "Michael helps the village's carpenter repair a broken cart, learning the art of traditional woodworking and earning respect.",
+    "The family participates in the village's annual kite-flying contest, with the kids' high-tech kite surprising everyone and sparking new ideas.",
+    "A local doctor visits the haveli to check on the family's health, and Michael’s attempt at yoga results in a funny but bonding meditation session.",
+    "The village celebrates Diwali; Michael lights the first lamp in the haveli, and the family’s small fireworks mishap turns into a heartwarming fireworks display for all.",
+    "The season ends with the family hosting a village gathering in the renovated haveli, symbolizing their full acceptance and the promise of more adventures."
+  ],
+  "arc_from": 0
+}
