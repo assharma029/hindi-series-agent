@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "publish | no-upload | dry-run"
+        description: "publish | no-upload | dry-run | check-keys"
         default: "publish"
 
 permissions:
@@ -67,6 +67,7 @@ jobs:
           FLAGS=""
           [ "$MODE" = "no-upload" ] && FLAGS="--no-upload"
           [ "$MODE" = "dry-run" ]   && FLAGS="--dry-run"
+          if [ "$MODE" = "check-keys" ]; then python scripts/check_keys.py; exit $?; fi
           python series_agent.py $FLAGS
       - name: Keep the episode for 3 days
         if: always()
