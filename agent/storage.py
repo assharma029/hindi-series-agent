@@ -33,9 +33,11 @@ class PublicStorage:
             config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
         )
 
-    def upload(self, path: Path) -> str:
-        key = f"reels/{uuid.uuid4().hex}.mp4"
-        extra = {"ContentType": "video/mp4"}
+    def upload(self, path: Path, prefix: str = "reels") -> str:
+        ext = path.suffix.lower() or ".bin"
+        ctype = {".mp4": "video/mp4", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}.get(ext, "application/octet-stream")
+        key = f"{prefix}/{uuid.uuid4().hex}{ext}"
+        extra = {"ContentType": ctype}
         try:
             self.client.upload_file(str(path), self.bucket, key, ExtraArgs={**extra, "ACL": "public-read"})
         except Exception:  # noqa: BLE001  (some providers reject ACLs; bucket-level public is enough)

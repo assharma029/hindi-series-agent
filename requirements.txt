@@ -12,3 +12,5 @@ boto3>=1.34
 # Optional offline fallbacks (uncomment to install on your own PC):
 # piper-tts          # offline TTS; then download a voice .onnx into models/
 # faster-whisper     # only if you want Whisper-based caption timing for Piper output
+gradio_client>=1.5
+kaggle>=1.7.4

@@ -9,7 +9,7 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 
-from . import image_gen
+from . import image_gen, motion, motion_kaggle
 from .utils import get_logger, probe_duration, run_ffmpeg
 
 log = get_logger("series.media")
@@ -43,6 +43,37 @@ async def _tts(text: str, voice: str, rate: str, pitch: str, out: Path, volume: 
     await comm.save(str(out))
     if out.stat().st_size < 1000:
         raise RuntimeError("empty audio")
+
+
+# Edge TTS sometimes closes the socket before sending audio (close code 1006): rate limiting / flaky
+# network. Plan: back off and retry → swap to the other Hindi voice → drop pitch/volume tweaks → plain.
+ALT_VOICE = {"hi-IN-MadhurNeural": "hi-IN-SwaraNeural", "hi-IN-SwaraNeural": "hi-IN-MadhurNeural"}
+
+
+def _tts_robust(text: str, voice: str, rate: str, pitch: str, out: Path, vol: str, where: str) -> None:
+    import time
+    alt = ALT_VOICE.get(voice, voice)
+    plan = [
+        (voice, rate, pitch, vol), (voice, rate, pitch, vol), (voice, rate, pitch, vol),  # same settings, backoff
+        (alt, rate, pitch, vol),                                                           # other voice
+        (voice, rate, "+0Hz", "+0%"),                                                      # no pitch/volume
+        (alt, rate, "+0Hz", "+0%"),
+        (voice, "+0%", "+0Hz", "+0%"),                                                     # completely plain
+        (alt, "+0%", "+0Hz", "+0%"),
+    ]
+    last: Exception | None = None
+    for n, (v, r, pt, vl) in enumerate(plan):
+        try:
+            asyncio.run(_tts(text, v, r, pt, out, vl))
+            if n >= 3:
+                log.warning("TTS ok for %s using fallback #%d (%s %s %s)", where, n, v, r, pt)
+            return
+        except Exception as e:  # noqa: BLE001
+            last = e
+            wait = min(5 * (n + 1), 30)
+            log.warning("TTS retry %d for %s: %s — waiting %ds", n + 1, where, str(e)[:90], wait)
+            time.sleep(wait)
+    raise RuntimeError(f"TTS failed for {where} after {len(plan)} attempts: {last}")
 
 
 def _ass(captions: list[tuple[float, float, str]], title: str, title_secs: float, dest: Path, size: int) -> Path:
@@ -86,14 +117,7 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
             rate, pitch, vol = _delta(c.get("rate", "+0%"), dr, "%"), _delta(c.get("pitch", "+0Hz"), dp, "Hz"), _delta("+0%", dv, "%")
             text = line["text"].replace("...", "…")  # ellipsis = natural pause in edge-tts
             p = workdir / f"s{i:02d}_l{j:02d}.mp3"
-            for attempt in range(3):
-                try:
-                    asyncio.run(_tts(text, c["voice"], rate, pitch, p, vol))
-                    break
-                except Exception as e:  # noqa: BLE001
-                    log.warning("TTS retry %d for scene %d line %d: %s", attempt + 1, i, j, str(e)[:100])
-                    if attempt == 2:
-                        raise
+            _tts_robust(text, c["voice"], rate, pitch, p, vol, f"scene {i} line {j}")
             parts.append(p)
         lst = workdir / f"s{i:02d}_list.txt"
         # 0.35 s silence between lines
@@ -121,22 +145,58 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
         providers.append(prov)
         log.info("Image %d/%d via %s", i + 1, len(ep["scenes"]), prov)
 
-    # ---- 3. per-scene video with Ken Burns -------------------------------------------------------------
+    # ---- 3. per-scene video: real motion (HF image-to-video) for selected scenes, Ken Burns for the rest -----
+    mcfg = scfg.get("motion", {}) or {}
+    n_anim = int(mcfg.get("scenes_per_episode", 0)) if mcfg.get("enabled") else 0
+    idxs = list(range(len(durations)))
+    if n_anim >= len(idxs):
+        anim_set = set(idxs)
+    elif n_anim <= 0:
+        anim_set = set()
+    else:
+        step = (len(idxs) - 1) / max(n_anim - 1, 1)
+        anim_set = {round(i * step) for i in range(n_anim)}
     seg_files = []
+    animated = 0
+    cands = [i for i in idxs if i in anim_set and providers[i] != "card"]
+    mprov = [str(x).lower() for x in (mcfg.get("providers") or ["kaggle", "huggingface"])]
+    raw_clips: dict[int, Path] = {}
+    if cands and "kaggle" in mprov and motion_kaggle.available():
+        jobs = [{"idx": i, "image": workdir / f"img{i:02d}.jpg", "seconds": min(durations[i], 6),
+                 "prompt": motion.MOTION_PROMPT.format(ep["scenes"][i].get("caption_en", ""))} for i in cands]
+        raw_clips = motion_kaggle.animate_batch(jobs, workdir, mcfg)
     for i, (sa, d) in enumerate(zip(scene_audio, durations)):
         frames = int(d * FPS)
+        seg = workdir / f"seg{i:02d}.mp4"
+        clip = None
+        if i in cands:
+            raw = raw_clips.get(i)
+            if raw is None and "huggingface" in mprov:
+                raw = motion.animate(workdir / f"img{i:02d}.jpg", ep["scenes"][i].get("caption_en", ""), min(d, 6), workdir / f"raw{i:02d}.mp4", mcfg)
+            if raw:
+                try:
+                    clip = motion.fit_to_duration(raw, d, W, H, FPS, workdir / f"mot{i:02d}.mp4")
+                    animated += 1
+                except Exception as e:  # noqa: BLE001
+                    log.warning("fit_to_duration failed: %s", str(e)[:120])
+                    clip = None
+        if clip:
+            run_ffmpeg(["-i", clip.name, "-i", sa.name, "-c:v", "copy", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k",
+                        "-shortest", seg.name], cwd=workdir)
+            seg_files.append(seg)
+            continue
         zoom_in = i % 2 == 0
-        zmax = 1.10                                        # gentle: never crops more than 10% of the picture
+        zmax = 1.10
         step = (zmax - 1.0) / max(frames, 1)
         z = f"min(zoom+{step:.6f},{zmax})" if zoom_in else f"if(eq(on,1),{zmax},max(zoom-{step:.6f},1.0))"
-        # tiny horizontal drift (half of the available slack) so faces at the edges stay in frame
         x = f"(iw-iw/zoom)*(0.25+0.5*on/{frames})" if i % 4 < 2 else f"(iw-iw/zoom)*(0.75-0.5*on/{frames})"
         vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
               f"zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},format=yuv420p")
-        seg = workdir / f"seg{i:02d}.mp4"
         run_ffmpeg(["-loop", "1", "-i", f"img{i:02d}.jpg", "-i", sa.name, "-vf", vf, "-t", f"{d:.3f}",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k", "-shortest", seg.name], cwd=workdir)
         seg_files.append(seg)
+    if n_anim:
+        log.info("Motion: %d/%d scenes animated (%d via Kaggle)", animated, len(cands), len(raw_clips))
 
     # ---- 4. title card + concat ----------------------------------------------------------------------
     title_clip = workdir / "title.mp4"

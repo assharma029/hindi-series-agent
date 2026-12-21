@@ -6,7 +6,7 @@ language_name: "Hindi"
 script:
   provider_order: [gemini, groq]        # tried in order; gemini also falls back to gemini_fallback_model
   gemini_model: "gemini-flash-latest"
-  gemini_fallback_model: "gemini-2.5-flash-lite"
+  gemini_fallback_model: "gemini-flash-lite-latest"   # if this 404s, run: python scripts/list_models.py
   groq_model: "openai/gpt-oss-120b"
   target_words_min: 260                 # (unused here; series.yaml has the real targets)
   target_words_max: 330
@@ -21,6 +21,22 @@ series:
   caption_font_size: 54
   music_file: "assets/music.mp3"
   music_volume: 0.18
+  motion:                              # real character motion via free GPUs (README step 4b/4c)
+    enabled: true
+    scenes_per_episode: 8              # 8 = every scene
+    providers: [kaggle, huggingface]   # kaggle: 30 GPU-h/week, all scenes (README 4c). huggingface: ~5 GPU-min/day, a few scenes. Scenes neither can do get camera moves.
+    kaggle:
+      kernel: gmg-animate              # private script kernel created under your Kaggle account on first run
+      timeout_min: 30                  # give up waiting for Kaggle after this (episode still goes out with camera moves)
+      model: "https://huggingface.co/Lightricks/LTX-Video/blob/main/ltxv-2b-0.9.6-distilled-04-25.safetensors"  # 2B distilled; 13B models do not fit a T4
+      width: 448
+      height: 768
+      fps: 24
+      steps: 8
+    spaces:                            # Hugging Face Spaces tried in order; run `python scripts/probe_space.py <space>` to check one
+      - "Lightricks/ltx-video-distilled"
+      - "Wan-AI/Wan2.2-TI2V-5B"
+      - "multimodalart/wan2-1-fast"
 
 publish:
   youtube:

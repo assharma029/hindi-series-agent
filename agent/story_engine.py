@@ -144,9 +144,11 @@ def write_episode(bible: dict, memory: dict, cfg: dict) -> dict:
                 sc["image_prompt"] = str(sc.get("image_prompt", "")).strip() or "village scene"
                 sc["caption_en"] = str(sc.get("caption_en", "")).strip()[:120]
             words = sum(word_count(l["text"]) for sc in scenes for l in sc["lines"])
-            wmax = bible["target_words_max"]
+            wmax, wmin = bible["target_words_max"], bible["target_words_min"]
             if words > wmax * 1.15 and attempt < 2:
                 raise ValueError(f"too long: {words} words (max {wmax})")
+            if words < wmin * 0.7 and attempt < 2:  # a 170-word episode makes a 90 s video — ask for a fuller one
+                raise ValueError(f"too short: {words} words (min {wmin})")
             if words > wmax * 1.15:  # last attempt: trim lines from the end of each scene, round-robin
                 while words > wmax and any(len(sc["lines"]) > 1 for sc in scenes):
                     for sc in reversed(scenes):
@@ -165,5 +167,6 @@ def write_episode(bible: dict, memory: dict, cfg: dict) -> dict:
             log.warning("Episode draft %d rejected: %s", attempt + 1, str(e)[:160])
             prompt += (f"\n\nIMPORTANT: return the complete JSON exactly in the shape requested. The previous draft was rejected "
                        f"({str(e)[:80]}). Keep TOTAL spoken words between {bible['target_words_min']} and {bible['target_words_max']} — "
-                       f"count them. Shorter lines, fewer lines per scene.")
+                       f"count them. " + ("Add more dialogue and detail to every scene." if "too short" in str(e)
+                                           else "Shorter lines, fewer lines per scene."))
     raise RuntimeError("Could not get a valid episode from the writer.")

@@ -1,6 +1,6 @@
 name: Hindi animated series (3 episodes/day)
 
-# 10:07, 16:07, 22:07 IST (04:37 / 10:37 / 16:37 UTC). Each run ≈ 8–12 min. Story memory: state/series.json.
+# 10:07, 16:07, 22:07 IST (04:37 / 10:37 / 16:37 UTC). Each run ≈ 10 min, or ≈ 25 min with Kaggle motion. Story memory: state/series.json.
 on:
   schedule:
     - cron: "37 4 * * *"
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   episode:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,6 +41,9 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

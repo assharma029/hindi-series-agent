@@ -6,7 +6,8 @@ Facebook and Threads**, plus a one-tap **X** link in your inbox. Runs on GitHub'
 Each episode (2.5–3 min, 9:16): the AI writer continues the story from memory → 8 cartoon scenes (FLUX on Cloudflare)
 → Hindi character voices with emotion (edge-tts) → camera moves, cross-fades, English captions, music → published.
 
-**What this is and isn't:** a "motion comic" — illustrated scenes with camera movement and voiced characters. Characters do
+**What this is and isn't:** illustrated scenes with voiced characters; scenes get real AI motion (steps 4b/4c),
+the rest get camera moves. No lip-sync: on multi-character cartoon scenes it looks wrong with every free tool. Was: a "motion comic" — illustrated scenes with camera movement and voiced characters. Characters do
 not walk/lip-sync; that needs a paid video model (~₹1–2k/month) and can be added later as one file.
 
 ---
@@ -53,6 +54,31 @@ Leave the page open; you'll upload later (step 12).
 3. Profile icon (top right) → **My Profile → API Tokens → Create Token** → name `series-images` → in Policies pick
    **Workers AI** → leave *No expiration* → **Continue to summary → Create Token** → copy → `CF_API_TOKEN=`
    (10,000 free neurons/day ≈ 170 images; an episode uses 8.)
+
+## 4b. Hugging Face - character motion, small free quota (5 min, optional)
+Scenes get real image-to-video motion (characters talk, gesture, blink) from free GPU Spaces.
+1. huggingface.co/join -> sign up -> verify email.
+2. Avatar -> **Settings -> Access Tokens -> Create new token** -> type *Read* -> name `series` -> copy -> `HF_TOKEN=`
+3. The free quota is tiny (about 5 GPU-minutes per rolling 24 h = a few clips), so this is only the backup for scenes
+   Kaggle (4c) could not do. HF PRO ($9/month, 40 min/day) would cover every scene on its own.
+4. Check a Space works: `python scripts/probe_space.py Lightricks/ltx-video-distilled` -> should end with `USABLE`.
+   Spaces change; if one stops working, swap the name in `config.yaml -> series.motion.spaces`.
+
+## 4c. Kaggle - character motion for every scene (10 min, recommended)
+Kaggle gives 30 free GPU-hours a week; an episode needs about 15 minutes, so all 8 scenes of all 3 daily episodes
+get real motion. The GitHub run sends the scene images to a private Kaggle "kernel" under your account, waits, and
+downloads the clips. Nothing to click day-to-day.
+1. kaggle.com -> **Register** with the project Gmail -> verify email.
+2. Avatar -> **Settings** -> **Phone verification** -> verify (required: without it kernels have no internet or GPU).
+3. Same page -> **API** -> **Create New Token** -> copy the token (shown once) -> `KAGGLE_API_TOKEN=`.
+   Your Kaggle **username** is in your profile URL (kaggle.com/<username>) -> `KAGGLE_USERNAME=`.
+4. Also needs Supabase (step 10): images travel to Kaggle through the public bucket and are deleted afterwards.
+5. Test from your PC: `python scripts/test_kaggle.py` -> animates one test image on Kaggle (~10 min the first time:
+   the model is downloaded on Kaggle's side) and saves `kaggle_test.mp4`. Watch progress at kaggle.com/code (Your Work).
+Notes: Kaggle sessions occasionally queue for a few minutes at busy hours; the run waits up to `timeout_min`
+(config.yaml) and otherwise falls back to Hugging Face / camera moves, so an episode always goes out.
+Kaggle's free GPUs are intended for data-science notebooks; this use is light (about 5 h of the 30 h/week) but
+their rules could change — the Hugging Face and camera-move fallbacks stay in place.
 
 ## 5. YouTube (25 min)
 1. youtube.com → avatar → **Create a channel** → name it. Then youtube.com/verify → verify by phone (needed for thumbnails).
@@ -165,12 +191,13 @@ Instagram/Threads/Facebook fetch the video from a public URL; the file is delete
 ## Free-tier limits (3 episodes/day)
 | Service | Limit | We use |
 |---|---|---|
-| GitHub Actions | 2,000 min/month (private repo) | ~900 |
+| GitHub Actions | 2,000 min/month (private repo); unlimited for a public repo | ~2,200 with Kaggle motion -> make the repo **public** (Settings -> General -> Danger Zone -> Change visibility). It holds no secrets. |
 | Cloudflare Workers AI | 10,000 neurons/day | ~1,400 |
 | Gemini / Groq | per-minute + daily free quotas | 3–6 calls/day |
 | YouTube API | 6 uploads/day | 3 |
 | Instagram / Threads / Facebook | 25 / 250 / 25 posts/day | 3 each |
 | Supabase | 1 GB, 50 MB/file | ~25 MB, deleted after each post |
+| Kaggle | 30 GPU-hours/week | ~5 h |
 
 ## Known issues
 * Meta sometimes silently blocks a new app for a day or two ("API access blocked, subcode 5258005"). Nothing to fix; set the
