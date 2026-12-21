@@ -13,4 +13,4 @@ boto3>=1.34
 # piper-tts          # offline TTS; then download a voice .onnx into models/
 # faster-whisper     # only if you want Whisper-based caption timing for Piper output
 gradio_client>=1.5
-kaggle>=1.7.4
+kaggle==2.2.5
