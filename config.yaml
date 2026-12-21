@@ -13,6 +13,7 @@ script:
 
 series:
   bible: "series.yaml"
+  max_card_scenes: 2                 # abort (and do not publish) if more scenes than this got a placeholder card instead of an image
   image_provider_order: [cloudflare, pollinations, gemini, card]
   cloudflare_steps: 4
   gemini_image_model: "gemini-2.5-flash-image"

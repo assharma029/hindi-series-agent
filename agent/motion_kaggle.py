@@ -56,7 +56,8 @@ def _run(args: list[str], timeout: int = 300) -> str:
     r = subprocess.run(_kaggle_cmd() + args, capture_output=True, text=True, timeout=timeout, env=_auth_env())
     out = (r.stdout or "") + (r.stderr or "")
     if r.returncode != 0:
-        raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {out.strip()[:300]}")
+        tail = out.strip()
+        raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: …{tail[-700:]}" if len(tail) > 700 else f"kaggle {' '.join(args[:2])} failed: {tail}")
     return out
 
 
@@ -168,7 +169,7 @@ def animate_batch(jobs: list[dict], workdir: Path, mcfg: dict) -> dict[int, Path
                  res.get("model", "?"), res.get("seconds", "?"))
         return clips
     except Exception as e:  # noqa: BLE001
-        log.warning("Kaggle motion failed after %.0f min: %s", (time.time() - t0) / 60, str(e)[:300])
+        log.warning("Kaggle motion failed after %.0f min: %s", (time.time() - t0) / 60, str(e)[:900])
         return {}
     finally:
         if storage:

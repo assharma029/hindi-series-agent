@@ -144,6 +144,10 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
         _, prov = image_gen.generate(prompt, img, scfg, W, H, seed=ep["n"] * 100 + i)
         providers.append(prov)
         log.info("Image %d/%d via %s", i + 1, len(ep["scenes"]), prov)
+    n_cards = providers.count("card")
+    if n_cards > int(scfg.get("max_card_scenes", 2)):
+        raise RuntimeError(f"{n_cards}/{len(providers)} scenes have no real image (placeholder cards) — not publishing. "
+                           f"Check CF_ACCOUNT_ID / CF_API_TOKEN (Cloudflare) in your secrets.")
 
     # ---- 3. per-scene video: real motion (HF image-to-video) for selected scenes, Ken Burns for the rest -----
     mcfg = scfg.get("motion", {}) or {}
