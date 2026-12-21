@@ -1,0 +1,197 @@
+"""Turn an episode (scenes with Hindi lines + image prompts) into a 9:16 motion-comic MP4.
+
+Per scene: voice lines (edge-tts Hindi voices, one per character) → one illustrated image → slow Ken Burns
+pan/zoom for the scene's duration → English caption. Scenes are concatenated; optional background music
+(assets/music.mp3 if present, ducked under the voices); title card at the start.
+"""
+from __future__ import annotations
+
+import asyncio
+from pathlib import Path
+
+from . import image_gen
+from .utils import get_logger, probe_duration, run_ffmpeg
+
+log = get_logger("series.media")
+W, H, FPS = 1080, 1920, 30
+
+# emotion → (rate delta %, pitch delta Hz, volume delta %) applied on top of the character's base voice settings
+EMOTION = {
+    "neutral": (0, 0, 0), "excited": (14, 12, 10), "happy": (8, 8, 5), "sad": (-14, -10, -8), "worried": (-6, 4, -4),
+    "angry": (10, -6, 12), "surprised": (12, 16, 8), "whisper": (-12, -4, -35), "shout": (8, 6, 25), "laugh": (6, 10, 5),
+}
+SHOT_HINT = {
+    "wide": "wide establishing shot, characters shown full body head to toe, small in frame, lots of environment, centred composition",
+    "medium": "medium shot, characters visible from head to knees, fully inside the frame with margin on all sides, centred",
+    "closeup": "close-up of the character's face and shoulders, expressive, centred, head fully inside the frame",
+}
+
+
+def _delta(base: str, delta: int, unit: str) -> str:
+    """'+8%' + 14 → '+22%' ; '-8Hz' + 12 → '+4Hz'"""
+    try:
+        v = int(str(base).replace(unit, "").replace("+", "") or 0)
+    except ValueError:
+        v = 0
+    v += delta
+    return f"{'+' if v >= 0 else ''}{v}{unit}"
+
+
+async def _tts(text: str, voice: str, rate: str, pitch: str, out: Path, volume: str = "+0%") -> None:
+    import edge_tts
+    comm = edge_tts.Communicate(text, voice, rate=rate or "+0%", pitch=pitch or "+0Hz", volume=volume or "+0%")
+    await comm.save(str(out))
+    if out.stat().st_size < 1000:
+        raise RuntimeError("empty audio")
+
+
+def _ass(captions: list[tuple[float, float, str]], title: str, title_secs: float, dest: Path, size: int) -> Path:
+    def t(x: float) -> str:
+        h, rem = divmod(max(x, 0), 3600); m, s = divmod(rem, 60)
+        return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,3,3,0,2,70,70,260,1
+Style: Title,DejaVu Sans,{int(size * 1.5)},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,3,4,0,5,80,80,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = [f"Dialogue: 0,{t(0)},{t(title_secs)},Title,,0,0,0,,{title}"]
+    ev += [f"Dialogue: 0,{t(a)},{t(b)},Cap,,0,0,0,,{c.replace('{', '(').replace('}', ')')}" for a, b, c in captions if c]
+    dest.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
+    return dest
+
+
+def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path: Path) -> dict:
+    workdir.mkdir(parents=True, exist_ok=True)
+    chars = bible["characters"]
+    style = bible["art_style"].strip()
+    title_secs = scfg.get("title_card_seconds", 2.5)
+
+    # ---- 1. voices per scene (lines concatenated with short pauses) ----------------------------------
+    scene_audio: list[Path] = []
+    durations: list[float] = []
+    for i, sc in enumerate(ep["scenes"]):
+        parts = []
+        for j, line in enumerate(sc["lines"]):
+            c = chars.get(line["speaker"]) or chars["narrator"]
+            dr, dp, dv = EMOTION.get(line.get("emotion", "neutral"), EMOTION["neutral"])
+            rate, pitch, vol = _delta(c.get("rate", "+0%"), dr, "%"), _delta(c.get("pitch", "+0Hz"), dp, "Hz"), _delta("+0%", dv, "%")
+            text = line["text"].replace("...", "…")  # ellipsis = natural pause in edge-tts
+            p = workdir / f"s{i:02d}_l{j:02d}.mp3"
+            for attempt in range(3):
+                try:
+                    asyncio.run(_tts(text, c["voice"], rate, pitch, p, vol))
+                    break
+                except Exception as e:  # noqa: BLE001
+                    log.warning("TTS retry %d for scene %d line %d: %s", attempt + 1, i, j, str(e)[:100])
+                    if attempt == 2:
+                        raise
+            parts.append(p)
+        lst = workdir / f"s{i:02d}_list.txt"
+        # 0.35 s silence between lines
+        sil = workdir / "sil.mp3"
+        if not sil.exists():
+            run_ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35", "-ar", "24000", "-ac", "1", "-codec:a", "libmp3lame", "-q:a", "9", str(sil)])
+        lst.write_text("".join(f"file '{p.name}'\nfile 'sil.mp3'\n" for p in parts), encoding="utf-8")
+        sa = workdir / f"s{i:02d}.m4a"
+        run_ffmpeg(["-f", "concat", "-safe", "0", "-i", lst.name, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k", sa.name], cwd=workdir)
+        d = probe_duration(sa) + 0.4  # small tail so the picture lingers
+        scene_audio.append(sa); durations.append(d)
+    log.info("Voices done: %d scenes, %.0fs", len(durations), sum(durations))
+
+    # ---- 2. images ------------------------------------------------------------------------------------
+    char_sheet = "; ".join(f"{v['name']} ({v['look']})" for k, v in chars.items() if v.get("look"))
+    providers = []
+    for i, sc in enumerate(ep["scenes"]):
+        # Style goes FIRST and is repeated at the end: FLUX follows the opening words most strongly.
+        prompt = (f"{style}. {SHOT_HINT.get(sc.get('shot', 'medium'), SHOT_HINT['medium'])}. "
+                  f"Cartoon illustration of: {sc['image_prompt']}. Character designs: {char_sheet}. "
+                  f"Rendered as {style.split(',')[0]}, cel-shaded 2D animation still, NOT a photograph, no realism, "
+                  f"no cropped heads, no cut-off bodies.")
+        img = workdir / f"img{i:02d}.jpg"
+        _, prov = image_gen.generate(prompt, img, scfg, W, H, seed=ep["n"] * 100 + i)
+        providers.append(prov)
+        log.info("Image %d/%d via %s", i + 1, len(ep["scenes"]), prov)
+
+    # ---- 3. per-scene video with Ken Burns -------------------------------------------------------------
+    seg_files = []
+    for i, (sa, d) in enumerate(zip(scene_audio, durations)):
+        frames = int(d * FPS)
+        zoom_in = i % 2 == 0
+        zmax = 1.10                                        # gentle: never crops more than 10% of the picture
+        step = (zmax - 1.0) / max(frames, 1)
+        z = f"min(zoom+{step:.6f},{zmax})" if zoom_in else f"if(eq(on,1),{zmax},max(zoom-{step:.6f},1.0))"
+        # tiny horizontal drift (half of the available slack) so faces at the edges stay in frame
+        x = f"(iw-iw/zoom)*(0.25+0.5*on/{frames})" if i % 4 < 2 else f"(iw-iw/zoom)*(0.75-0.5*on/{frames})"
+        vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+              f"zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},format=yuv420p")
+        seg = workdir / f"seg{i:02d}.mp4"
+        run_ffmpeg(["-loop", "1", "-i", f"img{i:02d}.jpg", "-i", sa.name, "-vf", vf, "-t", f"{d:.3f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k", "-shortest", seg.name], cwd=workdir)
+        seg_files.append(seg)
+
+    # ---- 4. title card + concat ----------------------------------------------------------------------
+    title_clip = workdir / "title.mp4"
+    run_ffmpeg(["-loop", "1", "-i", "img00.jpg", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{title_secs}",
+                "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=8:2,eq=brightness=-0.15,format=yuv420p",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k", "-shortest", title_clip.name], cwd=workdir)
+    clips = [title_clip] + seg_files
+    clip_durs = [title_secs] + durations
+    fade = scfg.get("crossfade_seconds", 0.5)
+    joined = workdir / "joined.mp4"
+    # chain xfade/acrossfade: each transition shortens the total by `fade`
+    inputs = [a for c in clips for a in ("-i", c.name)]
+    # normalise every input so xfade/acrossfade accept them
+    vf = "".join(f"[{i}:v]fps={FPS},settb=AVTB,format=yuv420p[n{i}];" for i in range(len(clips)))
+    af = "".join(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,asettb=AVTB[m{i}];" for i in range(len(clips)))
+    off = 0.0
+    for i in range(1, len(clips)):
+        off += clip_durs[i - 1] - fade
+        vin = "[n0]" if i == 1 else f"[v{i - 1}]"
+        ain = "[m0]" if i == 1 else f"[a{i - 1}]"
+        vf += f"{vin}[n{i}]xfade=transition=fade:duration={fade}:offset={off:.3f}[v{i}];"
+        af += f"{ain}[m{i}]acrossfade=d={fade}[a{i}];"
+    last = len(clips) - 1
+    run_ffmpeg(inputs + ["-filter_complex", vf + af, "-map", f"[v{last}]", "-map", f"[a{last}]",
+                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k", joined.name], cwd=workdir)
+    durations = [d - fade for d in durations]  # captions timeline after fades
+    title_secs = title_secs - fade
+
+    # ---- 5. captions + music --------------------------------------------------------------------------
+    caps, t = [], title_secs
+    for sc, d in zip(ep["scenes"], durations):
+        caps.append((t + 0.1, t + d - 0.1, sc["caption_en"])); t += d
+    title_txt = f"{bible['title']}\\NEpisode {ep['n']}: {ep['title_en']}"
+    ass = _ass(caps, title_txt, title_secs, workdir / "caps.ass", scfg.get("caption_font_size", 54))
+
+    music = Path(scfg.get("music_file", "assets/music.mp3"))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if music.exists():
+        run_ffmpeg(["-i", joined.name, "-stream_loop", "-1", "-i", str(music.resolve()),
+                    "-filter_complex", (f"[1:a]volume={scfg.get('music_volume', 0.18)},aformat=sample_rates=48000:channel_layouts=stereo[m];"
+                                        f"[0:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.05:ratio=8:attack=50:release=600[duck];"
+                                        f"[v2][duck]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[a]"),
+                    "-map", "0:v", "-map", "[a]", "-vf", f"subtitles={ass.name},format=yuv420p",
+                    "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-preset", "veryfast", "-crf", "24",
+                    "-maxrate", "3500k", "-bufsize", "7000k", "-r", str(FPS), "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", str(out_path.resolve())], cwd=workdir)
+    else:
+        run_ffmpeg(["-i", joined.name, "-vf", f"subtitles={ass.name},format=yuv420p", "-c:v", "libx264", "-profile:v", "high",
+                    "-level", "4.0", "-preset", "veryfast", "-crf", "24", "-maxrate", "3500k", "-bufsize", "7000k", "-r", str(FPS),
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart",
+                    str(out_path.resolve())], cwd=workdir)
+
+    thumb = out_path.with_suffix(".jpg")
+    run_ffmpeg(["-ss", f"{title_secs + 1}", "-i", str(out_path), "-frames:v", "1", "-q:v", "3", str(thumb)])
+    total = probe_duration(out_path)
+    log.info("Episode video ready: %s (%.0fs, %.1f MB, images via %s)", out_path.name, total,
+             out_path.stat().st_size / 1e6, "/".join(sorted(set(providers))))
+    return {"path": out_path, "thumbnail": thumb, "duration": total, "width": W, "height": H}

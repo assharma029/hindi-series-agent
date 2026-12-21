@@ -1,0 +1,90 @@
+# ===================== Animated Hindi web-series — story bible =====================
+# Edit freely. Everything here is fed to the AI writer for EVERY episode, so changes apply from the next one.
+
+title: "Gaon Mein Gora"              # series name used in titles/hashtags
+language: "Hindi"
+episodes_per_day: 3
+target_words_min: 260                # Hindi words per episode; Hindi TTS ≈ 110 words/min → 2.5–3 min
+target_words_max: 330
+scenes_per_episode: 8
+
+premise: >
+  Michael, a 38-year-old American software engineer from Seattle, moves with his wife Emma and their two kids
+  to his late grandfather's crumbling haveli in a small village in rural Rajasthan, which he has unexpectedly inherited.
+  The family knows almost no Hindi and nothing about village life. Each episode is a small, warm, funny slice of
+  their new life: learning to cook on a chulha, dealing with the village panchayat, festivals, monsoon, the kids
+  at the village school, the neighbours who adopt them, and Michael slowly earning the village's respect.
+  Tone: heartwarming comedy with gentle drama. Never mock villagers or foreigners; the humour comes from
+  misunderstandings and good intentions. Family-friendly. Each episode ends with a small hook for the next one.
+
+setting: >
+  Village "Rampura", rural Rajasthan: sandstone houses, a banyan tree with a chabutra where elders sit, a temple,
+  a dusty school, mustard fields, camels, a weekly haat market. Season and festivals should follow the real
+  Indian calendar roughly (the writer is told today's date).
+
+characters:
+  narrator:
+    voice: "hi-IN-MadhurNeural"
+    rate: "+0%"
+    pitch: "+0Hz"
+  michael:
+    name: "Michael"
+    role: "American father, 38, kind, over-enthusiastic, terrible Hindi, tries everything"
+    look: "tall slim American man, 38, short sandy-blond hair, light stubble, blue eyes, wearing a kurta over jeans, slightly sunburnt"
+    voice: "hi-IN-MadhurNeural"
+    rate: "-6%"
+    pitch: "-8Hz"
+  emma:
+    name: "Emma"
+    role: "American mother, 36, practical, warm, learning Hindi faster than Michael, a nurse"
+    look: "American woman, 36, shoulder-length auburn hair tied back, green eyes, freckles, simple cotton salwar kameez in pastel colours"
+    voice: "hi-IN-SwaraNeural"
+    rate: "+0%"
+    pitch: "+0Hz"
+  lily:
+    name: "Lily"
+    role: "daughter, 9, fearless, makes friends instantly, speaks the best Hindi in the family"
+    look: "9-year-old American girl, curly red hair in two braids, freckles, school uniform or bright frock"
+    voice: "hi-IN-SwaraNeural"
+    rate: "+10%"
+    pitch: "+18Hz"
+  sam:
+    name: "Sam"
+    role: "son, 6, shy, obsessed with animals, especially the neighbour's camel Raju"
+    look: "6-year-old American boy, messy blond hair, big brown eyes, oversized t-shirt and shorts"
+    voice: "hi-IN-MadhurNeural"
+    rate: "+8%"
+    pitch: "+25Hz"
+  dadi:
+    name: "Kamla Dadi"
+    role: "elderly next-door neighbour, strict but secretly adores the kids, feeds everyone"
+    look: "elderly Rajasthani woman, 70, white hair in a bun, red bandhani odhni, silver bangles, kind wrinkled face"
+    voice: "hi-IN-SwaraNeural"
+    rate: "-8%"
+    pitch: "-10Hz"
+  sarpanch:
+    name: "Bhanwar Singh"
+    role: "village sarpanch, proud, suspicious of outsiders at first, big moustache"
+    look: "stocky Rajasthani man, 55, large curled moustache, colourful turban, white dhoti-kurta"
+    voice: "hi-IN-MadhurNeural"
+    rate: "-4%"
+    pitch: "-14Hz"
+  raju:
+    name: "Raju"
+    role: "the neighbour's camel; comic relief, never speaks"
+    look: "a tall friendly camel with a decorated harness"
+    voice: ""
+
+art_style: >
+  2D cartoon animation still, flat cel-shaded illustration in the style of a modern animated TV series, thick clean
+  black outlines, simplified stylised faces with big expressive eyes, bold flat colours, warm earthy palette (ochre,
+  terracotta, mustard, teal accents), soft painted background, Indian village setting, vertical composition,
+  no text, no watermark
+
+negative_prompt: "text, letters, watermark, logo, blurry, deformed hands, extra limbs, photo-realistic, dark, horror"
+
+publish:
+  hashtags: [GaonMeinGora, HindiStory, Animation, VillageLife, Rajasthan, FamilyComedy, Cartoon, DesiLife]
+  description_footer: "Animated series. Voices and art are AI-generated."
+  youtube_category_id: "1"          # Film & Animation
+  series_playlist_note: "Watch from Episode 1 for the full story."

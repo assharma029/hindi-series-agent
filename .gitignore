@@ -1,0 +1,8 @@
+.env
+client_secret.json
+work/
+output/**/*.mp4
+output/**/*.jpg
+output/**/*.json
+__pycache__/
+*.pyc

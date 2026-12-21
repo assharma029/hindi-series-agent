@@ -1,0 +1,45 @@
+# ===================== Hindi animated series — settings =====================
+# Story bible is series.yaml. Secrets go in .env (local) / GitHub Secrets (cloud), never here.
+language: "hi"
+language_name: "Hindi"
+
+script:
+  provider_order: [gemini, groq]        # tried in order; gemini also falls back to gemini_fallback_model
+  gemini_model: "gemini-flash-latest"
+  gemini_fallback_model: "gemini-2.5-flash-lite"
+  groq_model: "openai/gpt-oss-120b"
+  target_words_min: 260                 # (unused here; series.yaml has the real targets)
+  target_words_max: 330
+
+series:
+  bible: "series.yaml"
+  image_provider_order: [cloudflare, pollinations, gemini, card]
+  cloudflare_steps: 4
+  gemini_image_model: "gemini-2.5-flash-image"
+  title_card_seconds: 2.5
+  crossfade_seconds: 0.5
+  caption_font_size: 54
+  music_file: "assets/music.mp3"
+  music_volume: 0.18
+
+publish:
+  youtube:
+    enabled: true
+    privacy: "public"                   # public | unlisted | private
+    category_id: "1"                    # Film & Animation
+    made_for_kids: false
+    set_thumbnail: true
+    description_footer: "Animated series. Voices and art are AI-generated."
+  instagram:
+    enabled: true
+    share_to_feed: true
+    caption_footer: "AI-animated series."
+  threads:
+    enabled: true
+    text_footer: "AI-animated series."
+  facebook:
+    enabled: true
+    as_reel: true
+    description_footer: "AI-animated series."
+  public_storage:
+    delete_after_publish: true

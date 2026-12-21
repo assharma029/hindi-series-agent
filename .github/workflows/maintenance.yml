@@ -1,0 +1,20 @@
+name: Maintenance (refresh Threads token)
+# Threads tokens expire after 60 days. Runs on the 1st and 15th; with a GH_PAT secret it updates THREADS_ACCESS_TOKEN itself.
+on:
+  schedule:
+    - cron: "11 4 1,15 * *"
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests python-dotenv pyyaml boto3
+      - env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$GH_PAT" ]; then echo "::warning::GH_PAT not set — paste the printed token into Settings > Secrets"; python scripts/refresh_threads_token.py
+          else python scripts/refresh_threads_token.py --github-secret; fi

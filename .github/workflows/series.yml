@@ -1,0 +1,86 @@
+name: Hindi animated series (3 episodes/day)
+
+# 10:07, 16:07, 22:07 IST (04:37 / 10:37 / 16:37 UTC). Each run ≈ 8–12 min. Story memory: state/series.json.
+on:
+  schedule:
+    - cron: "37 4 * * *"
+    - cron: "37 10 * * *"
+    - cron: "37 16 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "publish | no-upload | dry-run"
+        default: "publish"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: series
+  cancel-in-progress: false
+
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install FFmpeg + fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - name: Make the next episode
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+          IG_GRAPH_BASE: ${{ secrets.IG_GRAPH_BASE }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          S3_ENDPOINT_URL: ${{ secrets.S3_ENDPOINT_URL }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          S3_PUBLIC_BASE_URL: ${{ secrets.S3_PUBLIC_BASE_URL }}
+          S3_REGION: ${{ secrets.S3_REGION }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'publish' }}"
+          FLAGS=""
+          [ "$MODE" = "no-upload" ] && FLAGS="--no-upload"
+          [ "$MODE" = "dry-run" ]   && FLAGS="--dry-run"
+          python series_agent.py $FLAGS
+      - name: Keep the episode for 3 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ github.run_id }}
+          path: |
+            output/series/*.mp4
+            output/series/*.json
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Save story memory
+        if: always()
+        run: |
+          git config user.name "series-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/series.json
+          git commit -m "chore: episode $(date -u +%F_%H:%M)" || echo "nothing to commit"
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push || echo "push skipped"
