@@ -13,8 +13,35 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhPgUUthTjd",
         "facebook": "https://www.facebook.com/2674694796286058"
       }
+    },
+    {
+      "n": 2,
+      "title": "Emma Cooks on a Mud Chulha",
+      "summary": "Emma struggles with the traditional mud chulha, causing a massive smoke cloud, but Kamla Dadi and the village women step in for a warm, comedic cooking lesson.",
+      "hook": "Will the kids survive their first day at the village school trying to code on a dusty blackboard?",
+      "date": "2026-12-22",
+      "words": 297,
+      "links": {
+        "youtube": "https://youtu.be/UrhK6XWMnvQ",
+        "instagram": "https://www.instagram.com/reel/18108136538378124",
+        "threads": "https://www.threads.com/@gavmegora/post/DhPkZFLSGlt",
+        "facebook": "https://www.facebook.com/2320780235436025"
+      }
     }
   ],
-  "arc": [],
-  "arc_from": 0
+  "arc": [
+    "Michael tries to install high-speed Wi-Fi in the haveli, but a troop of local monkeys hijacks his router and demands daily peanuts.",
+    "Emma attempts to cook their first meal on a traditional clay chulha, accidentally smoking out the entire neighborhood and prompting the local women to host an impromptu cooking intervention.",
+    "The kids join the village government school and confuse their classmates by trying to code a computer game using chalk on a dust-covered blackboard.",
+    "During a sudden, intense monsoon downpour, the haveli roof springs leaks everywhere, leading to a frantic midnight bucket brigade with their new neighbors.",
+    "Michael attends his first chaotic village panchayat meeting and accidentally agrees to sponsor the village kabaddi team despite knowing nothing about the sport.",
+    "The family prepares for Diwali by attempting to paint their own rangoli, only for a friendly local stray cow to inspect and thoroughly ruin their best design.",
+    "Emma tries to buy fresh vegetables at the bustling local weekly haat but struggles with haggling in sign language, ending up with an absurd amount of lemons.",
+    "Michael helps the village elder retrieve a stubborn kite stuck on the ancient haveli ramparts, finally earning a nod of genuine respect from the elders.",
+    "The kids organize a backyard science fair for village children using household items, causing a small, harmless vinegar volcano eruption that delights the crowd.",
+    "Michael tries to fix the village's creaky old community tube-well, only to trigger a minor geyser that gives the town square an unexpected splash party.",
+    "The family hosts a modest Thanksgiving-meets-Rajasthan dinner, blending American pumpkin pie with spicy local samosas to the absolute delight of the neighbors.",
+    "As the harvest festival approaches, the family joins the community in traditional folk dances, officially shedding their outsider status and feeling fully at home in Rampura."
+  ],
+  "arc_from": 1
 }
