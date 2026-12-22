@@ -13,6 +13,21 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhQSSj4KCri",
         "facebook": "https://www.facebook.com/1193727336473600"
       }
+    },
+    {
+      "n": 2,
+      "title": "Birthday Cake Chaos on the Chulha",
+      "summary": "Michael tries to bake a birthday cake on the mud chulha, causing smoky chaos, neighbor curiosity, and a sweet surprise that ends with a playful hint for the next episode.",
+      "hook": "Will Michael’s new ‘biscuit alarm’ wake up the whole village tomorrow?",
+      "date": "2026-12-22",
+      "words": 316,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c97a253b8f7c4315bcf6fc8ac03efc9c.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2459aef52c6b45f5b8bed4eab7e97dc3.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/734e439f49cb4d2ea991dccb1a73bba6.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
