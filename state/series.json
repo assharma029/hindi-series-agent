@@ -1,1 +1,33 @@
-{"episodes": [], "arc": [], "arc_from": 0}
+{
+  "episodes": [
+    {
+      "n": 1,
+      "title": "Welcome to Rampura, Michael!",
+      "summary": "Michael and his family arrive in Rampura, where Michael accidentally greets the proud village Sarpanch as a 'criminal' instead of 'honourable', sparking an uproar.",
+      "hook": "Will Michael survive the village Panchayat hearing, or get kicked out of Rampura on day two?",
+      "date": "2026-12-22",
+      "words": 392,
+      "links": {
+        "youtube": "https://youtu.be/GqkUkMFU7rM",
+        "instagram": "https://www.instagram.com/reel/18124864609956282",
+        "threads": "https://www.threads.com/@gavmegora/post/DhQSSj4KCri",
+        "facebook": "https://www.facebook.com/1193727336473600"
+      }
+    }
+  ],
+  "arc": [
+    "Michael accidentally insults the village head by misusing a Hindi greeting, leading to a hilarious community-wide debate on politeness.",
+    "Emma tries to bake a birthday cake for their daughter using only a traditional mud chulha, causing a sweet smoky disaster.",
+    "The kids join the local village school and try to teach kabaddi to confused classmates while learning local Hindi slang.",
+    "A sudden monsoon leak floods the haveli's drawing room, prompting eccentric neighbours to arrive with rescue boats made of charpoys.",
+    "Michael attempts to bargain at the weekly sabzi mandi without knowing any numbers, inadvertently buying twenty kilos of raw mangoes.",
+    "The family participates in a local kite-flying festival where Michael gets tangled in a bitter generational rivalry with the village postman.",
+    "Emma starts an English-speaking hobby club for village women, only to realize they are teaching her sharp negotiating tactics instead.",
+    "A mischievous monkey gang adopts the haveli porch, forcing Michael to negotiate a peanut treaty with the alpha monkey.",
+    "The village panchayat summons Michael to judge a harmless neighbourly dispute over a mango tree, testing his newfound diplomatic skills.",
+    "The family prepares for Diwali by hand-painting diyas, resulting in a multicoloured explosion of paint on Michael's favourite white sneakers.",
+    "A mysterious power outage during a village wedding forces Michael and the neighbours to power the venue using an elaborate bicycle generator setup.",
+    "The entire village throws a surprise one-year anniversary feast for the family, officially cementing their place in the heart of Rajasthan."
+  ],
+  "arc_from": 0
+}
