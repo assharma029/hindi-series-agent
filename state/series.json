@@ -1,1 +1,20 @@
-{"episodes": [], "arc": [], "arc_from": 0}
+{
+  "episodes": [
+    {
+      "n": 1,
+      "title": "Welcome to Rampura",
+      "summary": "Michael and his family arrive at their inherited haveli in Rampura, meet the strict Kamla Dadi who offers jaggery, and get playfully greeted by the village sarpanch.",
+      "hook": "Will Michael survive his very first village cooking lesson on a smoky mud chulha tomorrow?",
+      "date": "2026-12-22",
+      "words": 305,
+      "links": {
+        "youtube": "https://youtu.be/kY7clEWrqno",
+        "instagram": "https://www.instagram.com/reel/17974577621965481",
+        "threads": "https://www.threads.com/@gavmegora/post/DhPgUUthTjd",
+        "facebook": "https://www.facebook.com/2674694796286058"
+      }
+    }
+  ],
+  "arc": [],
+  "arc_from": 0
+}
