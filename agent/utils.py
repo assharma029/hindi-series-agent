@@ -88,6 +88,24 @@ def probe_duration(path: Path) -> float:
     return float(json.loads(out)["format"]["duration"])
 
 
+def probe_video_duration(path: Path) -> float:
+    """Duration of the VIDEO stream only (the container duration hides a video track that ends early)."""
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration,nb_frames,avg_frame_rate",
+         "-of", "json", str(path)], capture_output=True, text=True, check=True).stdout
+    st = (json.loads(out).get("streams") or [{}])[0]
+    try:
+        return float(st["duration"])
+    except (KeyError, ValueError):
+        pass
+    try:  # some muxers omit stream duration; derive from frame count
+        n, r = int(st["nb_frames"]), st["avg_frame_rate"]
+        num, den = (int(x) for x in r.split("/"))
+        return n * den / num
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
 def word_count(text: str) -> int:
     return len(re.findall(r"\b\w+(?:'\w+)?\b", text))
 

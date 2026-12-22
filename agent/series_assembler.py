@@ -10,7 +10,7 @@ import asyncio
 from pathlib import Path
 
 from . import image_gen, motion, motion_kaggle
-from .utils import get_logger, probe_duration, run_ffmpeg
+from .utils import get_logger, probe_duration, probe_video_duration, run_ffmpeg
 
 log = get_logger("series.media")
 W, H, FPS = 1080, 1920, 30
@@ -185,10 +185,15 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
                     log.warning("fit_to_duration failed: %s", str(e)[:120])
                     clip = None
         if clip:
-            run_ffmpeg(["-i", clip.name, "-i", sa.name, "-c:v", "copy", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k",
-                        "-shortest", seg.name], cwd=workdir)
-            seg_files.append(seg)
-            continue
+            run_ffmpeg(["-i", clip.name, "-i", sa.name, "-t", f"{d:.3f}", "-c:v", "copy", "-ar", "48000", "-ac", "2", "-c:a", "aac",
+                        "-b:a", "128k", seg.name], cwd=workdir)
+            vd = probe_video_duration(seg)
+            if abs(vd - d) <= 0.6:
+                seg_files.append(seg)
+                continue
+            # the animated segment came out the wrong length (seen on CI ffmpeg) — use a camera move instead
+            log.warning("scene %d: animated segment is %.1fs but should be %.1fs — falling back to camera move", i, vd, d)
+            animated -= 1
         zoom_in = i % 2 == 0
         zmax = 1.10
         step = (zmax - 1.0) / max(frames, 1)
@@ -226,6 +231,24 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
     last = len(clips) - 1
     run_ffmpeg(inputs + ["-filter_complex", vf + af, "-map", f"[v{last}]", "-map", f"[a{last}]",
                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k", joined.name], cwd=workdir)
+    expected = sum(clip_durs) - fade * (len(clips) - 1)
+    jv, ja = probe_video_duration(joined), probe_duration(joined)
+    if jv < expected - 1.0 or jv < ja - 1.0:
+        # the xfade chain dropped frames somewhere (video ends early, voice continues) — rebuild with plain cuts
+        log.warning("cross-fade join produced %.1fs of video for %.1fs expected (audio %.1fs); rejoining with plain cuts", jv, expected, ja)
+        for c in clips:
+            log.warning("  %s: video %.2fs / container %.2fs", c.name, probe_video_duration(c), probe_duration(c))
+        n = len(clips)
+        norm = "".join(f"[{i}:v]fps={FPS},settb=AVTB,setpts=PTS-STARTPTS,format=yuv420p[c{i}];"
+                       f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[d{i}];" for i in range(n))
+        pairs = "".join(f"[c{i}][d{i}]" for i in range(n))
+        run_ffmpeg(inputs + ["-filter_complex", f"{norm}{pairs}concat=n={n}:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
+                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k",
+                             joined.name], cwd=workdir)
+        fade = 0.0
+        jv, ja = probe_video_duration(joined), probe_duration(joined)
+        if jv < ja - 1.5:
+            raise RuntimeError(f"video track ({jv:.1f}s) still shorter than audio ({ja:.1f}s) — not publishing a frozen video")
     durations = [d - fade for d in durations]  # captions timeline after fades
     title_secs = title_secs - fade
 
