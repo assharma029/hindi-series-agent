@@ -16,15 +16,18 @@ log = get_logger("series.media")
 W, H, FPS = 1080, 1920, 30
 
 # emotion → (rate delta %, pitch delta Hz, volume delta %) applied on top of the character's base voice settings
-EMOTION = {
-    "neutral": (0, 0, 0), "excited": (14, 12, 10), "happy": (8, 8, 5), "sad": (-14, -10, -8), "worried": (-6, 4, -4),
-    "angry": (10, -6, 12), "surprised": (12, 16, 8), "whisper": (-12, -4, -35), "shout": (8, 6, 25), "laugh": (6, 10, 5),
+EMOTION = {  # (rate %, pitch Hz, volume %) deltas on top of the character's base voice
+    "neutral": (4, 0, 0), "excited": (20, 16, 12), "happy": (12, 10, 6), "sad": (-12, -12, -8), "worried": (-2, 6, -4),
+    "angry": (14, -8, 14), "surprised": (18, 20, 10), "whisper": (-10, -6, -35), "shout": (14, 8, 25), "laugh": (12, 14, 8),
+    "nervous": (6, 8, -4), "warm": (2, 2, 0), "curious": (10, 12, 2), "focused": (0, -2, 0), "cheeky": (12, 10, 4),
+    "proud": (6, 4, 8), "confused": (4, 10, -2), "scared": (16, 14, 0), "tired": (-14, -10, -10), "calm": (-4, -2, -2),
 }
 SHOT_HINT = {
-    "wide": "wide establishing shot, characters shown full body head to toe, small in frame, lots of environment, centred composition",
-    "medium": "medium shot, characters visible from head to knees, fully inside the frame with margin on all sides, centred",
-    "closeup": "close-up of the character's face and shoulders, expressive, centred, head fully inside the frame",
+    "wide": "wide shot, every character shown full body head to toe, small in frame, lots of environment, all facing the viewer, faces clearly visible, centred",
+    "medium": "medium-wide shot, characters visible from head to knees with margin above their heads, all facing the viewer, faces clearly visible, centred",
+    "closeup": "medium shot, character visible from head to waist with margin above the head, facing the viewer, face clearly visible, centred",  # no true close-ups: heads get cropped
 }
+NO_BACKS = "nobody seen from behind, no back of head, no cropped heads"
 
 
 def _delta(base: str, delta: int, unit: str) -> str:
@@ -48,6 +51,21 @@ async def _tts(text: str, voice: str, rate: str, pitch: str, out: Path, volume: 
 # Edge TTS sometimes closes the socket before sending audio (close code 1006): rate limiting / flaky
 # network. Plan: back off and retry → swap to the other Hindi voice → drop pitch/volume tweaks → plain.
 ALT_VOICE = {"hi-IN-MadhurNeural": "hi-IN-SwaraNeural", "hi-IN-SwaraNeural": "hi-IN-MadhurNeural"}
+
+
+def _trim_silence(p: Path) -> Path:
+    """Cut the leading/trailing silence edge-tts adds to every clip (≈0.7 s) → snappy dialogue. Keeps a 60 ms breath."""
+    out = p.with_name(p.stem + "_t.wav")
+    try:
+        run_ffmpeg(["-i", p.name, "-af",
+                    "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,"
+                    "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse",
+                    "-ar", "24000", "-ac", "1", out.name], cwd=p.parent)
+        if out.exists() and out.stat().st_size > 1000 and probe_duration(out) > 0.2:
+            return out
+    except Exception as e:  # noqa: BLE001
+        log.warning("silence trim failed for %s: %s", p.name, str(e)[:80])
+    return p
 
 
 def _tts_robust(text: str, voice: str, rate: str, pitch: str, out: Path, vol: str, where: str) -> None:
@@ -118,16 +136,16 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
             text = line["text"].replace("...", "…")  # ellipsis = natural pause in edge-tts
             p = workdir / f"s{i:02d}_l{j:02d}.mp3"
             _tts_robust(text, c["voice"], rate, pitch, p, vol, f"scene {i} line {j}")
-            parts.append(p)
+            parts.append(_trim_silence(p))
         lst = workdir / f"s{i:02d}_list.txt"
-        # 0.35 s silence between lines
-        sil = workdir / "sil.mp3"
+        gap = float(scfg.get("line_gap_seconds", 0.18))  # edge-tts pads ~0.7 s of silence per clip; we trim it and add our own short beat
+        sil = workdir / "sil.wav"
         if not sil.exists():
-            run_ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35", "-ar", "24000", "-ac", "1", "-codec:a", "libmp3lame", "-q:a", "9", str(sil)])
-        lst.write_text("".join(f"file '{p.name}'\nfile 'sil.mp3'\n" for p in parts), encoding="utf-8")
+            run_ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{gap:.2f}", str(sil)])
+        lst.write_text("".join(f"file '{p.name}'\nfile 'sil.wav'\n" for p in parts), encoding="utf-8")
         sa = workdir / f"s{i:02d}.m4a"
         run_ffmpeg(["-f", "concat", "-safe", "0", "-i", lst.name, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "128k", sa.name], cwd=workdir)
-        d = probe_duration(sa) + 0.4  # small tail so the picture lingers
+        d = probe_duration(sa) + float(scfg.get("scene_tail_seconds", 0.25))  # short tail so the picture lingers
         scene_audio.append(sa); durations.append(d)
     log.info("Voices done: %d scenes, %.0fs", len(durations), sum(durations))
 
@@ -139,7 +157,7 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
         prompt = (f"{style}. {SHOT_HINT.get(sc.get('shot', 'medium'), SHOT_HINT['medium'])}. "
                   f"Cartoon illustration of: {sc['image_prompt']}. Character designs: {char_sheet}. "
                   f"Rendered as {style.split(',')[0]}, cel-shaded 2D animation still, NOT a photograph, no realism, "
-                  f"no cropped heads, no cut-off bodies.")
+                  f"{NO_BACKS}, no cut-off bodies.")
         img = workdir / f"img{i:02d}.jpg"
         _, prov = image_gen.generate(prompt, img, scfg, W, H, seed=ep["n"] * 100 + i)
         providers.append(prov)

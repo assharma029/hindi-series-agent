@@ -17,7 +17,9 @@ series:
   image_provider_order: [cloudflare, pollinations, gemini, card]
   cloudflare_steps: 4
   gemini_image_model: "gemini-2.5-flash-image"
-  title_card_seconds: 2.5
+  title_card_seconds: 2.0
+  line_gap_seconds: 0.18            # pause between dialogue lines (edge-tts padding is trimmed first)
+  scene_tail_seconds: 0.25          # pause after the last line of a scene
   crossfade_seconds: 0.5
   caption_font_size: 54
   music_file: "assets/music.mp3"

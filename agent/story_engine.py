@@ -4,7 +4,7 @@ Output for one episode:
 {
   "title_en": "...", "title_hi": "...",
   "scenes": [
-     {"image_prompt": "...English...", "caption_en": "<= 14 words",
+     {"image_prompt": "...English, who is in the scene + what they do + where, everyone facing the viewer...", "caption_en": "<= 14 words",
       "lines": [{"speaker": "narrator|michael|emma|...", "text": "Hindi (Devanagari)"}]}
   ],
   "summary_en": "2-3 sentence summary of what happened (for memory)",
@@ -57,7 +57,7 @@ Rules:
 - Total spoken words across all scenes: {wmin}–{wmax}. Each scene 2–6 lines. Mix narrator lines with character dialogue.
 - Every line has "emotion": one of neutral, excited, happy, sad, worried, angry, surprised, whisper, shout, laugh.
   Vary them — at least 4 different emotions per episode.
-- Every scene has "shot": one of wide, medium, closeup. Use closeup for emotional beats, wide for arrivals/places.
+- Every scene has "shot": "wide" or "medium" (no close-ups — characters must be shown with their bodies, facing the viewer). Use wide for arrivals/places/groups, medium for conversations.
 - Continue the story: honour the memory and the open thread; do not repeat past plots; advance relationships a little.
 - Every scene has "image_prompt": an ENGLISH description of ONE still picture for that scene: who is in frame (use the
   exact character names), what they are doing, where, time of day, mood. Concrete and visual. No text in image.
@@ -133,7 +133,9 @@ def write_episode(bible: dict, memory: dict, cfg: dict) -> dict:
             for sc in scenes:
                 sc["lines"] = [l for l in sc.get("lines", []) if str(l.get("text", "")).strip()]
                 sc["shot"] = str(sc.get("shot", "medium")).lower().strip()
-                if sc["shot"] not in ("wide", "medium", "closeup"):
+                if sc["shot"] == "closeup":
+                    sc["shot"] = "medium"
+                if sc["shot"] not in ("wide", "medium"):
                     sc["shot"] = "medium"
                 for l in sc["lines"]:
                     l["emotion"] = str(l.get("emotion", "neutral")).lower().strip()

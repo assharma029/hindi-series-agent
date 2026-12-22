@@ -22,9 +22,10 @@ log = get_logger("motion")
 # Once a Space says the free GPU quota is used up, skip motion for the rest of this run (saves minutes of failing calls).
 _quota_hit = False
 
-MOTION_PROMPT = ("2D cartoon animation, characters alive and moving: talking with mouths moving, gesturing with hands, "
-                 "nodding and turning heads, blinking, clothes and hair swaying in a gentle breeze, background elements "
-                 "moving softly, slow cinematic camera push-in, smooth fluid motion. Scene: {}")
+MOTION_PROMPT = ("2D cartoon animation, lively and expressive: characters gesture with their hands, nod and tilt their heads, "
+                 "shift their weight, blink and change facial expression, mouths mostly closed (no talking), clothes and hair sway "
+                 "in a gentle breeze, background details move softly, slow cinematic camera push-in, smooth fluid motion, "
+                 "everyone stays fully in frame facing the viewer. Scene: {}")
 
 
 def make_client(space: str, token: str | None):
