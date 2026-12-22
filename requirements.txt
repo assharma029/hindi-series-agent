@@ -14,3 +14,4 @@ boto3>=1.34
 # faster-whisper     # only if you want Whisper-based caption timing for Piper output
 gradio_client>=1.5
 kaggle==2.2.5
+six                      # kaggle imports it but forgets to declare it
