@@ -21,13 +21,14 @@
       "hook": "Will Michael’s new ‘biscuit alarm’ wake up the whole village tomorrow?",
       "date": "2026-12-22",
       "words": 316,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c97a253b8f7c4315bcf6fc8ac03efc9c.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2459aef52c6b45f5b8bed4eab7e97dc3.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/734e439f49cb4d2ea991dccb1a73bba6.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/Hsc7hsFZlFo",
+        "instagram": "https://www.instagram.com/reel/18188653684441733",
+        "threads": "https://www.threads.com/@gavmegora/post/DhQnWofhQ4g",
+        "facebook": "https://www.facebook.com/2239997273394660"
+      }
     }
   ],
   "arc": [
