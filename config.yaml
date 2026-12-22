@@ -30,7 +30,7 @@ series:
     providers: [kaggle, huggingface]   # kaggle: 30 GPU-h/week, all scenes (README 4c). huggingface: ~5 GPU-min/day, a few scenes. Scenes neither can do get camera moves.
     kaggle:
       kernel: gmg-animate              # private script kernel created under your Kaggle account on first run
-      timeout_min: 30                  # give up waiting for Kaggle after this (episode still goes out with camera moves)
+      timeout_min: 45                  # give up waiting for Kaggle after this (episode still gets camera moves)
       model: "https://huggingface.co/Lightricks/LTX-Video/blob/main/ltxv-2b-0.9.6-distilled-04-25.safetensors"  # 2B distilled; 13B models do not fit a T4
       width: 448
       height: 768

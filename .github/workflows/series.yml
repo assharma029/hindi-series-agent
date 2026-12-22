@@ -1,6 +1,7 @@
-name: Hindi animated series (3 episodes/day)
+name: Hindi animated series - publish (3/day)
 
-# 10:07, 16:07, 22:07 IST (04:37 / 10:37 / 16:37 UTC). Each run ≈ 10 min, or ≈ 25 min with Kaggle motion. Story memory: state/series.json.
+# Posts the episodes queued by prepare.yml at 10:07, 16:07, 22:07 IST (04:37 / 10:37 / 16:37 UTC). ≈ 5 min each.
+# If nothing is queued it renders on the spot (≈ 25 min, motion only if Kaggle is free). Story memory: state/series.json.
 on:
   schedule:
     - cron: "37 4 * * *"
@@ -9,8 +10,8 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "publish | no-upload | dry-run | check-keys"
-        default: "publish"
+        description: "publish-queued | publish-now | no-upload | dry-run | check-keys"
+        default: "publish-queued"
 
 permissions:
   contents: write
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   episode:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +34,7 @@ jobs:
       - name: Install FFmpeg + fonts
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - run: pip install -r requirements.txt
-      - name: Make the next episode
+      - name: Publish the next episode
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -63,12 +64,14 @@ jobs:
           S3_PUBLIC_BASE_URL: ${{ secrets.S3_PUBLIC_BASE_URL }}
           S3_REGION: ${{ secrets.S3_REGION }}
         run: |
-          MODE="${{ github.event.inputs.mode || 'publish' }}"
-          FLAGS=""
-          [ "$MODE" = "no-upload" ] && FLAGS="--no-upload"
-          [ "$MODE" = "dry-run" ]   && FLAGS="--dry-run"
-          if [ "$MODE" = "check-keys" ]; then python scripts/check_keys.py; exit $?; fi
-          python series_agent.py $FLAGS
+          MODE="${{ github.event.inputs.mode || 'publish-queued' }}"
+          case "$MODE" in
+            check-keys)  python scripts/check_keys.py ;;
+            publish-now) python series_agent.py ;;
+            no-upload)   python series_agent.py --no-upload ;;
+            dry-run)     python series_agent.py --dry-run ;;
+            *)           python series_agent.py --publish-queued ;;
+          esac
       - name: Keep the episode for 3 days
         if: always()
         uses: actions/upload-artifact@v4
