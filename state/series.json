@@ -1,1 +1,35 @@
-{"episodes": [], "arc": [], "arc_from": 0}
+{
+  "episodes": [
+    {
+      "n": 1,
+      "title": "Arrival in Rampura",
+      "summary": "Michael and his family arrive in Rampura village to claim their inherited haveli, meeting quirky locals like Kamla Dadi and Sarpanch Bhanwar Singh.",
+      "hook": "Michael tries to fix the ancient courtyard tube-well using complex American software diagrams.",
+      "date": "2026-12-23",
+      "words": 210,
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/uoyWjCIrs3Y",
+        "instagram": "https://www.instagram.com/reel/18113781032114685",
+        "threads": "https://www.threads.com/@gavmegora/post/DhSoTbnukcz",
+        "facebook": "https://www.facebook.com/1173401808411236"
+      }
+    }
+  ],
+  "arc": [
+    "Michael accidentally offends the village head by trying to fix the ancient tube-well with US software diagrams, leading to a community-wide tea-making lesson.",
+    "Emma attempts to shop for groceries in the bustling local bazaar using a confusing translation app, accidentally buying a goat instead of ghee.",
+    "The kids join the local village school and try to explain American Halloween to classmates, resulting in a chaotic and joyful impromptu costume day.",
+    "A sudden monsoon leak ruins the haveli's main roof, prompting an eccentric local mason to teach Michael traditional mud-plastering techniques.",
+    "Michael tries to impress the neighbors by cooking his first-ever meal on a clay chulha, turning the kitchen into a smoky comedy of errors.",
+    "The family prepares for Diwali by attempting to paint their own rangoli, leading to a neighborhood rescue mission when the local stray dogs walk through the wet paint.",
+    "Emma joins the village women for a community pottery class, discovering that her modern corporate multitasking skills are useless against the stubbornness of wet clay.",
+    "Michael gets roped into judging the village's annual kite-flying competition, despite having zero depth perception and getting hopelessly entangled in the strings.",
+    "The kids lose their pet cricket ball in the strictly guarded backyard of the village's grumpiest elder, forcing Michael to negotiate its return with homemade chocolate chip cookies.",
+    "A village power outage forces the family to spend a night on the roof under the stars, where neighbor Ramesh shares ghost stories that terrify Michael more than the kids.",
+    "Emma starts an informal English-Hindi conversational exchange on the porch, realizing the local kids are teaching her far more colorful slang than she is teaching them grammar.",
+    "Michael leads the family to fix the village community center's creaky wooden door, finally earning a heartfelt, formal welcome feast from the village panchayat."
+  ],
+  "arc_from": 0
+}
