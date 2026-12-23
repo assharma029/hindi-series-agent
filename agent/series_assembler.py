@@ -58,8 +58,8 @@ def _trim_silence(p: Path) -> Path:
     out = p.with_name(p.stem + "_t.wav")
     try:
         run_ffmpeg(["-i", p.name, "-af",
-                    "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,"
-                    "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse",
+                    "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,"
+                    "areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,areverse",
                     "-ar", "24000", "-ac", "1", out.name], cwd=p.parent)
         if out.exists() and out.stat().st_size > 1000 and probe_duration(out) > 0.2:
             return out
@@ -184,7 +184,7 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
     mprov = [str(x).lower() for x in (mcfg.get("providers") or ["kaggle", "huggingface"])]
     raw_clips: dict[int, Path] = {}
     if cands and "kaggle" in mprov and motion_kaggle.available():
-        jobs = [{"idx": i, "image": workdir / f"img{i:02d}.jpg", "seconds": min(durations[i], 6),
+        jobs = [{"idx": i, "image": workdir / f"img{i:02d}.jpg", "seconds": min(durations[i], float(mcfg.get("clip_seconds", 3))),
                  "prompt": motion.MOTION_PROMPT.format(ep["scenes"][i].get("caption_en", ""))} for i in cands]
         raw_clips = motion_kaggle.animate_batch(jobs, workdir, mcfg)
     for i, (sa, d) in enumerate(zip(scene_audio, durations)):
@@ -197,7 +197,7 @@ def assemble_episode(ep: dict, bible: dict, scfg: dict, workdir: Path, out_path:
                 raw = motion.animate(workdir / f"img{i:02d}.jpg", ep["scenes"][i].get("caption_en", ""), min(d, 6), workdir / f"raw{i:02d}.mp4", mcfg)
             if raw:
                 try:
-                    clip = motion.fit_to_duration(raw, d, W, H, FPS, workdir / f"mot{i:02d}.mp4")
+                    clip = motion.fit_to_duration_speed(raw, d, W, H, FPS, workdir / f"mot{i:02d}.mp4", float(mcfg.get("speed", 1.4)))
                     animated += 1
                 except Exception as e:  # noqa: BLE001
                     log.warning("fit_to_duration failed: %s", str(e)[:120])

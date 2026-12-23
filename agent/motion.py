@@ -22,10 +22,11 @@ log = get_logger("motion")
 # Once a Space says the free GPU quota is used up, skip motion for the rest of this run (saves minutes of failing calls).
 _quota_hit = False
 
-MOTION_PROMPT = ("2D cartoon animation, lively and expressive: characters gesture with their hands, nod and tilt their heads, "
-                 "shift their weight, blink and change facial expression, mouths mostly closed (no talking), clothes and hair sway "
-                 "in a gentle breeze, background details move softly, slow cinematic camera push-in, smooth fluid motion, "
-                 "everyone stays fully in frame facing the viewer. Scene: {}")
+MOTION_PROMPT = ("2D cartoon animation, static camera, one continuous shot with no cuts, the exact same framing and characters "
+                 "throughout: characters gesture with their hands (each person has exactly two hands), nod and tilt their heads, "
+                 "shift their weight, blink and change facial expression, mouths mostly closed, clothes and hair sway in a gentle "
+                 "breeze, background details move softly, smooth fluid motion, everyone stays fully in frame facing the viewer. "
+                 "Scene: {}")
 
 
 def make_client(space: str, token: str | None):
@@ -159,6 +160,15 @@ def animate(image: Path, prompt: str, seconds: float, dest: Path, mcfg: dict) ->
                 log.warning("free GPU quota used up for today — remaining scenes use camera moves")
                 return None
     return None
+
+
+def fit_to_duration_speed(clip: Path, seconds: float, width: int, height: int, fps: int, out: Path, speed: float = 1.0) -> Path:
+    """Like fit_to_duration, but first plays the clip `speed`× faster (LTX renders gestures in slow motion)."""
+    if speed and abs(speed - 1.0) > 0.05:
+        fast = clip.with_name(clip.stem + "_fast.mp4")
+        run_ffmpeg(["-i", str(clip), "-an", "-vf", f"setpts=PTS/{speed:.3f}", "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(fast)])
+        clip = fast
+    return fit_to_duration(clip, seconds, width, height, fps, out)
 
 
 def fit_to_duration(clip: Path, seconds: float, w: int, h: int, fps: int, dest: Path) -> Path:

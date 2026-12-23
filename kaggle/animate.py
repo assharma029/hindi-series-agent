@@ -78,12 +78,23 @@ log("loading model (first time downloads ~12 GB)")
 run = load_pipeline()
 log("model ready")
 
+def drift(arr):
+    """Detect the model 'cutting' to a different composition: biggest jump between consecutive frames and
+    how far the last frame has wandered from the first (0-255 gray means). Real motion: jumps < 12, wander < 35."""
+    g = arr.mean(axis=3) * (255.0 if arr.max() <= 1.0 else 1.0)
+    small = g[:, ::8, ::8]
+    jumps = np.abs(np.diff(small, axis=0)).mean(axis=(1, 2))
+    wander = float(np.abs(small[-1] - small[0]).mean())
+    return float(jumps.max()), wander
+
+
+MAX_JUMP, MAX_WANDER = float(cfg.get("max_jump", 12)), float(cfg.get("max_wander", 35))
+
 for scene in JOB.get("scenes", []):
     idx = int(scene["idx"])
     ts = time.time()
     try:
         img = Image.open(requests.get(scene["url"], timeout=60, stream=True).raw).convert("RGB")
-        # centre-crop to the clip's aspect, then resize — the composited 9:16 scene image already matches
         tw, th = W, H
         ar_src, ar_dst = img.width / img.height, tw / th
         if ar_src > ar_dst:
@@ -91,15 +102,28 @@ for scene in JOB.get("scenes", []):
         elif ar_src < ar_dst:
             nh = int(img.width / ar_dst); img = img.crop((0, (img.height - nh) // 2, img.width, (img.height + nh) // 2))
         img = img.resize((tw, th), Image.LANCZOS)
-        seconds = float(scene.get("seconds", 5))
+        seconds = float(scene.get("seconds", 3))
         frames = int(round(seconds * FPS / 8)) * 8 + 1  # LTX wants 8k+1 frames
-        frames = max(49, min(frames, 161))
-        video = run(img, scene["prompt"], frames, int(scene.get("seed", 42)))
-        arr = np.asarray(video)
-        if not np.isfinite(arr).all() or float(arr.std()) < 1e-3:
-            raise RuntimeError("model produced an empty/NaN clip")
+        frames = max(41, min(frames, 121))
+        best, best_score = None, None
+        for attempt in range(2):  # short clips drift less; if it still cuts away, one more try with another seed
+            video = run(img, scene["prompt"], frames, int(scene.get("seed", 42)) + attempt * 977)
+            arr = np.asarray(video)
+            if not np.isfinite(arr).all() or float(arr.std()) < 1e-3:
+                raise RuntimeError("model produced an empty/NaN clip")
+            jump, wander = drift(arr)
+            log(f"scene {idx} try {attempt + 1}: max jump {jump:.1f}, wander {wander:.1f}")
+            score = jump + wander
+            if best is None or score < best_score:
+                best, best_score = arr, score
+            if jump <= MAX_JUMP and wander <= MAX_WANDER:
+                break
+        else:
+            if best_score > (MAX_JUMP + MAX_WANDER) * 1.6:
+                raise RuntimeError(f"clip drifts from the scene image (score {best_score:.0f}) — using camera move instead")
+        arr = best
         out = f"{OUT}/clip_{idx:02d}.mp4"
-        export_to_video([np.clip(f, 0, 1).astype(np.float32) for f in arr], out, fps=FPS)  # export scales 0-1 floats to uint8
+        export_to_video([np.clip(f, 0, 1).astype(np.float32) for f in arr], out, fps=FPS)
         results["clips"][str(idx)] = os.path.basename(out)
         log(f"scene {idx}: {frames} frames in {time.time() - ts:.0f}s")
     except Exception as e:  # noqa: BLE001
