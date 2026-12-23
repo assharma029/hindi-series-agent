@@ -18,8 +18,8 @@ series:
   cloudflare_steps: 4
   gemini_image_model: "gemini-2.5-flash-image"
   title_card_seconds: 2.0
-  line_gap_seconds: 0.18            # pause between dialogue lines (edge-tts padding is trimmed first)
-  scene_tail_seconds: 0.25          # pause after the last line of a scene
+  line_gap_seconds: 0.12            # pause between dialogue lines (edge-tts padding is trimmed first)
+  scene_tail_seconds: 0.2          # pause after the last line of a scene
   crossfade_seconds: 0.5
   caption_font_size: 54
   music_file: "assets/music.mp3"
@@ -28,6 +28,8 @@ series:
     enabled: true
     scenes_per_episode: 8              # 8 = every scene
     providers: [kaggle, huggingface]   # kaggle: 30 GPU-h/week, all scenes (README 4c). huggingface: ~5 GPU-min/day, a few scenes. Scenes neither can do get camera moves.
+    clip_seconds: 3                  # length of each generated motion clip; short = less drift (then looped to the scene length)
+    speed: 1.4                       # play clips this much faster (the model renders gestures in slow motion)
     kaggle:
       kernel: gmg-animate              # private script kernel created under your Kaggle account on first run
       timeout_min: 45                  # give up waiting for Kaggle after this (episode still gets camera moves)
