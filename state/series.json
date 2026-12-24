@@ -55,13 +55,14 @@
       "hook": "What mysterious creature is hiding inside the dark kitchen?",
       "date": "2026-12-24",
       "words": 322,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/e6dd11d2030f408482bf758a261a5b82.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/e704a96331314d76a5f32b773fb70e02.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/052211ad883348068b96a769a03b2dbe.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/QBnnr204CZ8",
+        "instagram": "https://www.instagram.com/reel/18159146539557161",
+        "threads": "https://www.threads.com/@gavmegora/post/DhVvSe0MOqC",
+        "facebook": "https://www.facebook.com/2973591949704016"
+      }
     },
     {
       "n": 5,
