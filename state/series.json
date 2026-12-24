@@ -69,15 +69,16 @@
       "title": "Michael's Smoky Chulha Disaster",
       "summary": "Michael attempts to cook his first meal on a traditional clay chulha, turning the kitchen into a smoky comedy of errors until Kamla Dadi and Sarpanch Bhanwar Singh step in to save the day with teamwork, fresh parathas, and lots of laughs.",
       "hook": "Who is the mysterious new visitor standing at the haveli gate with an unexpected surprise?",
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "words": 361,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/7042b352ec064dabac9adf52f6032e59.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f50901b6483c4bfd81137241b61fb300.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c8eb2ee73a784c0e8836ef5605b02d69.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/Lg75wKTvnxs",
+        "instagram": "https://www.instagram.com/reel/18123635602786442",
+        "threads": "https://www.threads.com/@gavmegora/post/DhWK2IvhvZT",
+        "facebook": "https://www.facebook.com/1884310326368465"
+      }
     }
   ],
   "arc": [
