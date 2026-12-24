@@ -39,13 +39,14 @@
       "hook": "Next episode: Michael faces the village's first electricity outage.",
       "date": "2026-12-24",
       "words": 267,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ade69757ae894bee8292bb2fa9775262.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f99683848ff04db2ae126e0b365388b1.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/0952f2b7bc014bb4bdda28254a00b2f2.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/vCWPdGFRk6w",
+        "instagram": "https://www.instagram.com/reel/18415621927206609",
+        "threads": "https://www.threads.com/@gavmegora/post/DhVJavsTngx",
+        "facebook": "https://www.facebook.com/1109202215508485"
+      }
     },
     {
       "n": 4,
