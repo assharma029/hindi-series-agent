@@ -31,6 +31,51 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhTPb6IuYKs",
         "facebook": "https://www.facebook.com/1491994582908471"
       }
+    },
+    {
+      "n": 3,
+      "title": "Roof Rescue and the Dancing Goat",
+      "summary": "Michael tries to fix the leaking roof; villagers help with oil, paint, and even a goat, turning a disaster into a joyful celebration and earning his place in the community.",
+      "hook": "Next episode: Michael faces the village's first electricity outage.",
+      "date": "2026-12-24",
+      "words": 267,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ade69757ae894bee8292bb2fa9775262.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f99683848ff04db2ae126e0b365388b1.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/0952f2b7bc014bb4bdda28254a00b2f2.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 4,
+      "title": "Darkness in Rampura",
+      "summary": "When a sudden power outage hits the village, Michael and his family panic in the dark until Kamla Dadi and Sarpanch Bhanwar Singh arrive with lanterns, sweets, and warm community spirit, turning a blackout into a magical night under the stars.",
+      "hook": "What mysterious creature is hiding inside the dark kitchen?",
+      "date": "2026-12-24",
+      "words": 322,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/e6dd11d2030f408482bf758a261a5b82.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/e704a96331314d76a5f32b773fb70e02.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/052211ad883348068b96a769a03b2dbe.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 5,
+      "title": "Michael's Smoky Chulha Disaster",
+      "summary": "Michael attempts to cook his first meal on a traditional clay chulha, turning the kitchen into a smoky comedy of errors until Kamla Dadi and Sarpanch Bhanwar Singh step in to save the day with teamwork, fresh parathas, and lots of laughs.",
+      "hook": "Who is the mysterious new visitor standing at the haveli gate with an unexpected surprise?",
+      "date": "2026-12-24",
+      "words": 361,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/7042b352ec064dabac9adf52f6032e59.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f50901b6483c4bfd81137241b61fb300.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c8eb2ee73a784c0e8836ef5605b02d69.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
