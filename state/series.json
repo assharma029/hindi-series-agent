@@ -103,13 +103,14 @@
       "hook": "Will Raju the camel mistake Emma's prized clay pot for a sweet treat?",
       "date": "2026-12-25",
       "words": 348,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/d52ac3bbc3b246a7aa2473dd4deb611d.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ca58e971fe5c4327b87d913fdc257465.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/a58f76b6a6e04a138ea2ac4d4ce0887e.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/N2eXdPIMxFI",
+        "instagram": "https://www.instagram.com/reel/17960703282280741",
+        "threads": "https://www.threads.com/@gavmegora/post/DhYTsBkh19D",
+        "facebook": "https://www.facebook.com/1753305976313063"
+      }
     },
     {
       "n": 8,
