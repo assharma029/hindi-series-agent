@@ -87,13 +87,14 @@
       "hook": "Who is the stranger with the basket, and what gift does he bring?",
       "date": "2026-12-25",
       "words": 264,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/d39cd6f4cf204386935cfd40ebf10b0a.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/3f2aaa02da4a4c8e8993df5516e988f2.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/bb42d523229a47aaac9a14e076a8c3ca.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/RKQgSJSWNYE",
+        "instagram": "https://www.instagram.com/reel/18134114836880957",
+        "threads": "https://www.threads.com/@gavmegora/post/DhXtSqjBvpQ",
+        "facebook": "https://www.facebook.com/2209528873287245"
+      }
     },
     {
       "n": 7,
