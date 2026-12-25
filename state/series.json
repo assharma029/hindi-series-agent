@@ -79,6 +79,51 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhWK2IvhvZT",
         "facebook": "https://www.facebook.com/1884310326368465"
       }
+    },
+    {
+      "n": 6,
+      "title": "Rangoli Chaos and the Mysterious Visitor",
+      "summary": "The family prepares a Diwali rangoli, chaos erupts when village dogs step on fresh colors, and a mysterious visitor arrives with a surprise at the haveli gate.",
+      "hook": "Who is the stranger with the basket, and what gift does he bring?",
+      "date": "2026-12-25",
+      "words": 264,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/d39cd6f4cf204386935cfd40ebf10b0a.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/3f2aaa02da4a4c8e8993df5516e988f2.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/bb42d523229a47aaac9a14e076a8c3ca.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 7,
+      "title": "Emma and the Spinning Clay",
+      "summary": "The mysterious winter visitor turns out to be Sarpanch Bhanwar Singh delivering fresh gajak and pottery clay for Christmas. Emma tries her hand at the village pottery wheel, resulting in flying mud and sweet lessons from Kamla Dadi.",
+      "hook": "Will Raju the camel mistake Emma's prized clay pot for a sweet treat?",
+      "date": "2026-12-25",
+      "words": 348,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/d52ac3bbc3b246a7aa2473dd4deb611d.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ca58e971fe5c4327b87d913fdc257465.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/a58f76b6a6e04a138ea2ac4d4ce0887e.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 8,
+      "title": "The Great Camel Pot Caper",
+      "summary": "Emma's newly made clay pot is saved from Raju the camel just in time by Kamla Dadi, right before Sarpanch Bhanwar Singh arrives to invite the family to the village's annual kite-flying competition.",
+      "hook": "Will Michael survive the village kite-flying competition without getting hopelessly tangled in the strings?",
+      "date": "2026-12-25",
+      "words": 226,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/0faab123634841a097694aff58c684ec.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/deea558add9e45ce84bc7a66d7c421bd.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/979d98f054ae46fa9b2dc3e76b30a0d1.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
