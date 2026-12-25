@@ -117,15 +117,16 @@
       "title": "The Great Camel Pot Caper",
       "summary": "Emma's newly made clay pot is saved from Raju the camel just in time by Kamla Dadi, right before Sarpanch Bhanwar Singh arrives to invite the family to the village's annual kite-flying competition.",
       "hook": "Will Michael survive the village kite-flying competition without getting hopelessly tangled in the strings?",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "words": 226,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/0faab123634841a097694aff58c684ec.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/deea558add9e45ce84bc7a66d7c421bd.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/979d98f054ae46fa9b2dc3e76b30a0d1.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/x0c4PxJjl48",
+        "instagram": "https://www.instagram.com/reel/18381083662241863",
+        "threads": "https://www.threads.com/@gavmegora/post/DhYwTz_hLvB",
+        "facebook": "https://www.facebook.com/1662268389249768"
+      }
     }
   ],
   "arc": [
