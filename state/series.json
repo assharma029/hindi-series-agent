@@ -165,15 +165,16 @@
       "title": "Winter Chills and Desi Skills",
       "summary": "A cold winter morning in Rampura brings a surprise invitation from Sarpanch Bhanwar Singh to the village chaupal, where Michael faces a fun tea-serving test.",
       "hook": "Will Michael successfully pour tea for the entire village without dropping the kettle?",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "words": 292,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/45f3800efb844c57914ef33dca4b7d6d.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/89f747dfb40f466892318c4e7a532fa9.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/b89cea654e7c477dbe63f1087894227c.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/2BgIgqImfCg",
+        "instagram": "https://www.instagram.com/reel/17965373205275624",
+        "threads": "https://www.threads.com/@gavmegora/post/DhbM3driGuJ",
+        "facebook": "https://www.facebook.com/1875346666831346"
+      }
     }
   ],
   "arc": [
