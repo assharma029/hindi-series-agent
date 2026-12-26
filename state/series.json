@@ -135,13 +135,14 @@
       "hook": "What mysterious sound outside the haveli is waiting for the family tomorrow morning?",
       "date": "2026-12-26",
       "words": 240,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/47bed0c1acd54c30873543fe9b38d446.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f7c15ef51b174e5786a0023e3c20a749.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2f972d8043fe4e6597885d2b1026c221.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/mmunQT28rYY",
+        "instagram": "https://www.instagram.com/reel/18113626348954319",
+        "threads": "https://www.threads.com/@gavmegora/post/DhaOX9HO8Rg",
+        "facebook": "https://www.facebook.com/1488907860031798"
+      }
     },
     {
       "n": 10,
