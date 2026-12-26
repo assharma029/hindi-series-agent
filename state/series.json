@@ -127,6 +127,51 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhYwTz_hLvB",
         "facebook": "https://www.facebook.com/1662268389249768"
       }
+    },
+    {
+      "n": 9,
+      "title": "Kites, Strings, and Tangled Wings",
+      "summary": "Michael attempts the village kite-flying competition, gets hopelessly tangled in strings, and learns desi kite tricks with Sarpanch Bhanwar Singh.",
+      "hook": "What mysterious sound outside the haveli is waiting for the family tomorrow morning?",
+      "date": "2026-12-26",
+      "words": 240,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/47bed0c1acd54c30873543fe9b38d446.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f7c15ef51b174e5786a0023e3c20a749.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2f972d8043fe4e6597885d2b1026c221.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 10,
+      "title": "The Mystery Outside the Haveli Gate",
+      "summary": "A mysterious morning drumbeat outside the haveli turns out to be Kamla Dadi and drummer Ramu bringing morning tea, setting up a joyful day with the villagers.",
+      "hook": "What unexpected challenge is waiting for Michael at the village chaupal?",
+      "date": "2026-12-26",
+      "words": 239,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2e750344af7e47c0bce33a9e6e909659.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/9106715b74ca494ca92f050c536469f7.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/6b56796085d54c858c9db8b7a1f91937.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 11,
+      "title": "Winter Chills and Desi Skills",
+      "summary": "A cold winter morning in Rampura brings a surprise invitation from Sarpanch Bhanwar Singh to the village chaupal, where Michael faces a fun tea-serving test.",
+      "hook": "Will Michael successfully pour tea for the entire village without dropping the kettle?",
+      "date": "2026-12-26",
+      "words": 292,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/45f3800efb844c57914ef33dca4b7d6d.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/89f747dfb40f466892318c4e7a532fa9.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/b89cea654e7c477dbe63f1087894227c.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
