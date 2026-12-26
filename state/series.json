@@ -151,13 +151,14 @@
       "hook": "What unexpected challenge is waiting for Michael at the village chaupal?",
       "date": "2026-12-26",
       "words": 239,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2e750344af7e47c0bce33a9e6e909659.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/9106715b74ca494ca92f050c536469f7.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/6b56796085d54c858c9db8b7a1f91937.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/ixmvW5vnnDo",
+        "instagram": "https://www.instagram.com/reel/17919589080571500",
+        "threads": "https://www.threads.com/@gavmegora/post/DhazYGABE9L",
+        "facebook": "https://www.facebook.com/1707318737508201"
+      }
     },
     {
       "n": 11,
