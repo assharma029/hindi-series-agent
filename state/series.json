@@ -199,13 +199,14 @@
       "hook": "Will Emma's Seattle-meets-Rajasthan fusion dessert win over the village elders at the grand feast?",
       "date": "2026-12-27",
       "words": 232,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/7bdd606281054dd6a6b1ede07ab5167a.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/0fd2127c8c014b6f877450f7387d6a77.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ed80e7147a204791a20939d957599373.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/lwohtrBJaso",
+        "instagram": "https://www.instagram.com/reel/17931039300203422",
+        "threads": "https://www.threads.com/@gavmegora/post/DhdbOztCLgH",
+        "facebook": "https://www.facebook.com/2633771770431591"
+      }
     }
   ],
   "arc": [
