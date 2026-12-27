@@ -183,13 +183,14 @@
       "hook": "Can Michael fix the village's historic wooden door without modern tools before the grand feast begins?",
       "date": "2026-12-27",
       "words": 354,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/965d61e4199d458e9fa2bd44dd192c90.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/9ed9a06a3ac84be3a6d40241be6dcb5f.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/cf7df188e2724e869ef1103171d677fb.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/EL6thdbf1WY",
+        "instagram": "https://www.instagram.com/reel/18124119824050447",
+        "threads": "https://www.threads.com/@gavmegora/post/Dhc0YANJg_J",
+        "facebook": "https://www.facebook.com/1369977368602597"
+      }
     },
     {
       "n": 13,
