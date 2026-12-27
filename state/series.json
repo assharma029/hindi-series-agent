@@ -175,21 +175,51 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhbM3driGuJ",
         "facebook": "https://www.facebook.com/1875346666831346"
       }
+    },
+    {
+      "n": 12,
+      "title": "Michael's Desi Chai Test",
+      "summary": "Michael passes the chaupal tea-serving challenge with flying colors, earning a grand village feast announcement from the Sarpanch, until the community hall's ancient door snaps off its hinges.",
+      "hook": "Can Michael fix the village's historic wooden door without modern tools before the grand feast begins?",
+      "date": "2026-12-27",
+      "words": 354,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/965d61e4199d458e9fa2bd44dd192c90.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/9ed9a06a3ac84be3a6d40241be6dcb5f.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/cf7df188e2724e869ef1103171d677fb.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 13,
+      "title": "The Great Door Mystery",
+      "summary": "Michael successfully fixes the community hall's historic wooden door with local help and Kamla Dadi's tea, setting the stage for the grand village feast.",
+      "hook": "Will Emma's Seattle-meets-Rajasthan fusion dessert win over the village elders at the grand feast?",
+      "date": "2026-12-27",
+      "words": 232,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/7bdd606281054dd6a6b1ede07ab5167a.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/0fd2127c8c014b6f877450f7387d6a77.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ed80e7147a204791a20939d957599373.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
-    "Michael accidentally offends the village head by trying to fix the ancient tube-well with US software diagrams, leading to a community-wide tea-making lesson.",
-    "Emma attempts to shop for groceries in the bustling local bazaar using a confusing translation app, accidentally buying a goat instead of ghee.",
-    "The kids join the local village school and try to explain American Halloween to classmates, resulting in a chaotic and joyful impromptu costume day.",
-    "A sudden monsoon leak ruins the haveli's main roof, prompting an eccentric local mason to teach Michael traditional mud-plastering techniques.",
-    "Michael tries to impress the neighbors by cooking his first-ever meal on a clay chulha, turning the kitchen into a smoky comedy of errors.",
-    "The family prepares for Diwali by attempting to paint their own rangoli, leading to a neighborhood rescue mission when the local stray dogs walk through the wet paint.",
-    "Emma joins the village women for a community pottery class, discovering that her modern corporate multitasking skills are useless against the stubbornness of wet clay.",
-    "Michael gets roped into judging the village's annual kite-flying competition, despite having zero depth perception and getting hopelessly entangled in the strings.",
-    "The kids lose their pet cricket ball in the strictly guarded backyard of the village's grumpiest elder, forcing Michael to negotiate its return with homemade chocolate chip cookies.",
-    "A village power outage forces the family to spend a night on the roof under the stars, where neighbor Ramesh shares ghost stories that terrify Michael more than the kids.",
-    "Emma starts an informal English-Hindi conversational exchange on the porch, realizing the local kids are teaching her far more colorful slang than she is teaching them grammar.",
-    "Michael leads the family to fix the village community center's creaky wooden door, finally earning a heartfelt, formal welcome feast from the village panchayat."
+    "Michael and Emma lead the village in fixing the community hall's broken door before the grand feast, bonding over shared carpentry and rustic tools.",
+    "The grand village feast takes place, and Emma's Seattle-meets-Rajasthan fusion dessert becomes a surprise hit among all the elders.",
+    "Michael tries to help local kids build a makeshift wooden scooter, leading to a hilarious downhill race through the village lanes.",
+    "A sudden heavy spring downpour catches the village off guard, and Michael uses his engineering skills to help direct rainwater into reviving an old dry pond.",
+    "The revived pond brings migratory birds to Rampura, turning the village square into an impromptu birdwatching festival led by Kamla Dadi.",
+    "Emma sets up a weekend English-Hindi language exchange under the banyan tree, where local children teach the family Marwari idioms with funny results.",
+    "Sarpanch Bhanwar Singh invites Michael to help judge the annual village goat beauty pageant, causing gentle rivalry among the local farmers.",
+    "The haveli courtyard transforms into a grand outdoor cinema night when the family projects an old family slideshow, delighting the entire village.",
+    "Michael attempts to buy local groceries using his broken Hindi and bargaining apps, creating a hilarious market standoff resolved by a friendly vegetable vendor.",
+    "The village prepares for the vibrant festival of Holi, and the family learns the hard way about organic colors, water balloons, and festive sweets.",
+    "During the chaotic post-Holi cleanup, Michael discovers an old locked wooden chest in the haveli attic that belonged to his grandfather.",
+    "Opening the chest reveals old photographs and letters of his grandfather's early days in Rampura, cementing the family's deep emotional roots in the village."
   ],
-  "arc_from": 0
+  "arc_from": 12
 }
