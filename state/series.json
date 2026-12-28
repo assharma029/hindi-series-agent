@@ -223,6 +223,51 @@
         "threads": "https://www.threads.com/@gavmegora/post/Dhd700vBMtG",
         "facebook": "https://www.facebook.com/1206207175261993"
       }
+    },
+    {
+      "n": 15,
+      "title": "The Great Rampura Wooden Scooter Derby",
+      "summary": "Michael builds a makeshift wooden scooter for a hilarious downhill race through Rampura, ending in a soft hay bale crash and joyous village laughter.",
+      "hook": "What major morning surprise is waiting for the family at the village farm tomorrow?",
+      "date": "2026-12-28",
+      "words": 266,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/4998b9d91eb74662a63bb4b00c37bfb6.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/25b65d268db64ce0a163b6c502ef4edd.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2b7c4d4abd5a444f96baa539991a3b76.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 16,
+      "title": "The Winter Farm Surprise",
+      "summary": "On a misty winter morning, the family rushes to the farm to discover Kamla Dadi's cow has given birth to an adorable calf. Sam names it Laddu, Michael bonds over a warm sweater, and the village celebrates with fresh hot jaggery—until Sarpanch gets an unexpected call.",
+      "hook": "Why is the District Collector coming to Rampura, and what does it mean for Michael's haveli?",
+      "date": "2026-12-28",
+      "words": 350,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/3fe48f60fb864980b9f0f9e917d73899.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/b536076c8dc7475ab07560b4ebc6857b.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/8052375cdb1540b5969875cfb7e9534d.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 17,
+      "title": "Collector Ka Aagman",
+      "summary": "The District Collector arrives with a water‑harvesting project, Michael proposes a simple tank, and the village celebrates its inauguration, hinting at a future road plan.",
+      "hook": "Will the new road bring trouble or opportunity for Michael’s haveli?",
+      "date": "2026-12-28",
+      "words": 260,
+      "status": "queued",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/acd9da4bec4a43d2bc3ac3a8dbdd1039.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/b34e52ba8e8d456a8f7acdcd10936f8c.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/42d3a87d159648a2aed556f225415dd4.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
