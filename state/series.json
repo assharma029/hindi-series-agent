@@ -231,13 +231,14 @@
       "hook": "What major morning surprise is waiting for the family at the village farm tomorrow?",
       "date": "2026-12-28",
       "words": 266,
-      "status": "queued",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/4998b9d91eb74662a63bb4b00c37bfb6.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/25b65d268db64ce0a163b6c502ef4edd.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2b7c4d4abd5a444f96baa539991a3b76.jpg"
-      },
-      "links": {}
+      "status": "published",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/cXgh2Rod_lM",
+        "instagram": "https://www.instagram.com/reel/18187315858433932",
+        "threads": "https://www.threads.com/@gavmegora/post/DhfooFHTCZc",
+        "facebook": "https://www.facebook.com/2449522442490097"
+      }
     },
     {
       "n": 16,
