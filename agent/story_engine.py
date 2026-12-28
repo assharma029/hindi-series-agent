@@ -124,6 +124,14 @@ def write_episode(bible: dict, memory: dict, cfg: dict) -> dict:
         n_prev=n - 1, arc=arc_txt, summaries=summaries, hook=hook, today=datetime.now(IST).strftime("%d %B %Y"),
         n=n, scenes=bible.get("scenes_per_episode", 8), wmin=bible["target_words_min"], wmax=bible["target_words_max"],
     )
+    try:
+        from .learning import lessons
+        learned = lessons("script")
+    except Exception:  # noqa: BLE001
+        learned = []
+    if learned:
+        prompt += ("\n\nLESSONS FROM THIS SERIES' OWN PAST EPISODES (measured on real viewers; follow them):\n- "
+                   + "\n- ".join(learned))
     valid_speakers = set(bible["characters"].keys())
     for attempt in range(3):
         try:

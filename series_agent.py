@@ -129,9 +129,31 @@ def _publish(video: dict, ep: dict, bible: dict, cfg: dict, platforms: set[str],
     return results
 
 
+SETTINGS = ["school", "haveli", "kitchen", "field", "market", "temple", "panchayat", "well", "street", "courtyard",
+            "rooftop", "bus", "fair", "river", "home"]
+
+
+def _episode_facts(ep: dict) -> dict:
+    """What the weekly learning loop groups episodes by: the character with the most lines and the main setting."""
+    counts: dict[str, int] = {}
+    places: dict[str, int] = {}
+    for sc in ep.get("scenes", []):
+        for l in sc.get("lines", []):
+            sp = str(l.get("speaker", "")).lower()
+            if sp and sp != "narrator":
+                counts[sp] = counts.get(sp, 0) + 1
+        text = (sc.get("image_prompt", "") + " " + sc.get("caption_en", "")).lower()
+        for place in SETTINGS:
+            if place in text:
+                places[place] = places.get(place, 0) + 1
+    return {"lead": max(counts, key=counts.get) if counts else "?",
+            "setting": max(places, key=places.get) if places else "?"}
+
+
 def _remember(mem: dict, n: int, ep: dict, status: str, results: list[dict], queue: dict | None = None) -> None:
     mem["episodes"].append({"n": n, "title": ep["title_en"], "summary": ep["summary_en"], "hook": ep["hook_en"],
                            "date": datetime.now(IST).strftime("%Y-%m-%d"), "words": ep["_words"], "status": status,
+                           **_episode_facts(ep), "slot": datetime.now(IST).strftime("%Hh") if status == "published" else "",
                            "queue": queue or {}, "links": {r["platform"]: r["url"] for r in results}})
     save_memory(mem)
 
@@ -191,7 +213,7 @@ def publish_queued(bible: dict, cfg: dict, scfg: dict, platforms: set[str], keep
         if q.get(key):
             storage.delete(q[key])
     e.update({"status": "published", "queue": {}, "links": {r["platform"]: r["url"] for r in results},
-              "date": datetime.now(IST).strftime("%Y-%m-%d")})
+              "date": datetime.now(IST).strftime("%Y-%m-%d"), "slot": datetime.now(IST).strftime("%Hh")})
     save_memory(mem)
     log.info("Episode %d published in %.0fs | %s", n, time.time() - t0, ", ".join(r["url"] for r in results) or "nothing published")
     return 0

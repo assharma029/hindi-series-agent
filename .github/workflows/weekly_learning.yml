@@ -1,0 +1,55 @@
+name: Weekly performance review
+
+# Every Sunday 07:30 IST: pulls last month's YouTube + Instagram numbers for the published videos,
+# updates state/weights.json (which characters, settings and slots work) and state/learnings.md (what the
+# script prompt should change), and opens a report issue. See agent/learning.py.
+on:
+  schedule:
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "apply | dry-run"
+        default: "apply"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: series
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests python-dotenv pyyaml
+      - name: Learn from last month's numbers
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_GRAPH_BASE: ${{ secrets.IG_GRAPH_BASE }}
+          IG_API_VERSION: v21.0
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "${{ github.event.inputs.mode || 'apply' }}" = "dry-run" ]; then
+            python -m agent.learning --dry-run
+          else
+            python -m agent.learning
+          fi
+      - name: Save weights and lessons
+        if: success() && (github.event.inputs.mode || 'apply') == 'apply'
+        run: |
+          git config user.name "series-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/weights.json state/learnings.md state/performance.json state/weekly_report.md 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "chore: weekly learning update" && git pull --rebase && git push)

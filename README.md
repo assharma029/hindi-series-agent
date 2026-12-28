@@ -166,6 +166,17 @@ Instagram/Threads/Facebook fetch the video from a public URL; the file is delete
    Not happy? Edit `series.yaml`, reset memory (`Set-Content state\series.json '{"episodes": [], "arc": [], "arc_from": 0}'`), rerun.
 6. `python series_agent.py` → publishes episode 1 to all four platforms. Check each profile.
 
+## 11b. Check every key: `python scripts/check_keys.py`
+Prints OK/FAIL per service. After step 12 run the same check on GitHub (Actions -> Run workflow -> mode `check-keys`)
+and compare: a key that is OK locally but FAIL on GitHub was pasted wrongly into GitHub Secrets.
+
+### How the daily schedule works (v3)
+- **prepare.yml** runs once at 06:37 IST: writes and renders the day's 3 episodes (with Kaggle motion, while its GPU queue is
+  short) and parks them in your Supabase bucket. ≈ 60–90 min.
+- **series.yml** runs at 10:07 / 16:07 / 22:07 IST: downloads the oldest queued episode and posts it. ≈ 5 min.
+  If nothing is queued (prepare failed), it renders on the spot instead, so a slot is never skipped.
+- To run by hand: Actions → "prepare" → Run workflow (count 1–3); Actions → "publish" → Run workflow (mode `publish-queued`).
+
 ## 12. Put it on GitHub (15 min)
 1. GitHub Desktop → **Clone a repository → GitHub.com → hindi-series-agent** → Clone.
 2. In File Explorer, turn on *View → Show → Hidden items*. Copy everything from the unzipped project into the clone folder
@@ -204,3 +215,13 @@ Instagram/Threads/Facebook fetch the video from a public URL; the file is delete
   affected platform `enabled: false` in `config.yaml` meanwhile and re-enable after the one-line check in step 7.4 passes.
 * Gemini returns 429 when several runs happen in a burst; the agent retries and falls back. Spread manual tests out.
 * Pollinations and Gemini image generation are optional fallbacks and currently need paid credits; Cloudflare is the real source.
+
+## 13. Learning loop (weekly, automatic)
+Every Sunday the **Weekly performance review** workflow pulls the last 28 days of YouTube numbers (views,
+average view %, subscribers, retention curve) and Instagram insights for the published episodes, scores each
+against the channel median, and writes `state/weights.json` and `state/learnings.md` — plain-language lessons
+the story writer reads next time (where viewers drop off, which characters and settings carry the best
+episodes, the best length and posting slot) — plus a report issue. Nothing is learned below 6 episodes with
+numbers; `LEARNING=off` pauses it. One-time: re-run `python scripts/get_youtube_token.py --manual` (it now
+also asks for the read-only Analytics scope) and update `YT_REFRESH_TOKEN`; until then views, likes and
+Instagram are used. Try it: Actions → Weekly performance review → Run workflow → `dry-run`.

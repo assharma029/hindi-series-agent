@@ -13,12 +13,16 @@ Manual mode (for laptops where localhost is blocked by a firewall/proxy):
 Prerequisite: client_secret.json from Google Cloud Console in the project folder (README 4.5).
 """
 import json
+import os
 import sys
 from pathlib import Path
 
+os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"  # the manual-mode redirect is http://localhost, which is fine locally
+
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"]
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube",
+          "https://www.googleapis.com/auth/yt-analytics.readonly"]   # last one: weekly learning loop (agent/learning.py)
 
 secret = Path("client_secret.json")
 if not secret.exists():
@@ -38,6 +42,7 @@ if "--manual" in sys.argv:
     pasted = input("\n3) Paste that address here and press Enter:\n> ").strip()
     if "code=" not in pasted:
         sys.exit("That address has no 'code=' in it. Copy the whole thing from the browser's address bar and try again.")
+    pasted = pasted.strip().replace("http://", "https://", 1)  # oauthlib insists on https in the pasted address
     flow.fetch_token(authorization_response=pasted)
     creds = flow.credentials
 else:
