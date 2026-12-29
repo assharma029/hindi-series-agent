@@ -45,16 +45,17 @@
       "hook": "Will the haveli survive when sudden unseasonal monsoon clouds threaten their leaky roof?",
       "date": "2026-12-29",
       "words": 357,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "school",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/fd4d3e034dd04c4ca7aeeebeb3107ac8.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f34a10a536954934bd57fbf7d96f904c.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/d42006524b4140f590ac2058d2814276.jpg"
-      },
-      "links": {}
+      "slot": "23h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/yDVgm9c7mWI",
+        "instagram": "https://www.instagram.com/reel/17895520773469072",
+        "threads": "https://www.threads.com/@gavmegora/post/DhitBCYtOOC",
+        "facebook": "https://www.facebook.com/1526488756096848"
+      }
     },
     {
       "n": 4,
