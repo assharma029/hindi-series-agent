@@ -62,18 +62,19 @@
       "title": "Monsoon Madness in Rampura",
       "summary": "A heavy monsoon storm breaches the haveli roof, but Kamla Dadi and the entire village arrive uninvited with tarps, warm chai, and teamwork to save the day.",
       "hook": "Will Michael survive buying potatoes in the village market with zero Hindi and pure sign language?",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "words": 221,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "haveli",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/57ec1e5f81e840289b07d039dbb3ff44.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ac9cf4fe9e454d179afdbb3678429ee7.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/db1c4d8fa0de45a4a62cdaa039654de6.jpg"
-      },
-      "links": {}
+      "slot": "03h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/PYnVNewqaAs",
+        "instagram": "https://www.instagram.com/reel/18150435364514989",
+        "threads": "https://www.threads.com/@gavmegora/post/DhjJFtzBvFk",
+        "facebook": "https://www.facebook.com/1698882714486122"
+      }
     }
   ],
   "arc": [
