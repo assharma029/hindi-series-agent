@@ -26,16 +26,17 @@
       "hook": "Can Michael survive a desi village cricket match without breaking a window?",
       "date": "2026-12-29",
       "words": 232,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "well",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/6add5638984447ea938b5cfa1c776a42.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1a409342d4344fd08203957c8426cec1.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ba02eaee6d114c94a31d2817ca49e0d0.jpg"
-      },
-      "links": {}
+      "slot": "18h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/lFI3WkH2COk",
+        "instagram": "https://www.instagram.com/reel/18108020093454896",
+        "threads": "https://www.threads.com/@gavmegora/post/DhiI5pQh4Sc",
+        "facebook": "https://www.facebook.com/2284497855748664"
+      }
     },
     {
       "n": 3,
