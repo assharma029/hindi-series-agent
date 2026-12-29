@@ -1,0 +1,38 @@
+{
+  "episodes": [
+    {
+      "n": 1,
+      "title": "Michael's Great Village Adventure",
+      "summary": "Michael and his family arrive in their ancestral Rajasthani village, meet a grumpy Dadi, and accidentally promise the Sarpanch they can fix the village tube-well using corporate logic.",
+      "hook": "Will Michael's Seattle software flowchart actually fix a rusty Rajasthani village tube-well?",
+      "date": "2026-12-29",
+      "words": 332,
+      "status": "published",
+      "lead": "michael",
+      "setting": "haveli",
+      "slot": "12h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/FE2HBXwgQ_U",
+        "instagram": "https://www.instagram.com/reel/18175472404475003",
+        "threads": "https://www.threads.com/@gavmegora/post/DhhfIW5zWJH",
+        "facebook": "https://www.facebook.com/2665112607299643"
+      }
+    }
+  ],
+  "arc": [
+    "Michael accidentally offends the village head by trying to fix the ancient tube-well with corporate flowchart logic, leading to an emergency lesson in local diplomacy.",
+    "Emma attempts to bake a birthday cake for their daughter using only a traditional mud chulha, resulting in a glorious charcoal disaster and half the neighborhood showing up with sweets.",
+    "The kids join the local government school and struggle with Hindi greetings, eventually bonding with classmates over a shared, universal love of cricket.",
+    "A massive monsoon storm breaches the haveli's leaky roof, and the entire neighborhood arrives uninvited with tarps, warm chai, and unsolicited roof-repair advice.",
+    "Michael tries to buy groceries in the village market without knowing any Hindi, turning a simple potato purchase into an elaborate game of charades that wins him the grocer's affection.",
+    "The family prepares for Diwali, and Michael attempts to string decorative fairy lights around the courtyard, promptly blowing the village transformer and uniting the neighbors in a dark-night stargazing session.",
+    "Emma decides to learn how to drape a traditional saree for a local wedding, getting thoroughly entangled in six yards of silk until the neighborhood aunties step in for a rescue mission.",
+    "The local stray cow adopts the family's front porch as its personal living room, forcing Michael to negotiate a peaceful co-existence with a very stubborn bovine.",
+    "Michael attempts to ride a rented bicycle to the nearby town to buy router cables, getting hopelessly lost and rescued by the village postman on a scooter.",
+    "The children participate in the village school's annual dance drama, teaching their proud American parents how to properly bust a traditional Rajasthani folk dance move.",
+    "A visiting city-slicker cousin arrives from Mumbai with modern complaints, and the family finds themselves surprisingly defending the quiet charms and slow pace of their village life.",
+    "Michael helps the panchayat digitize their land records on his laptop, bridging the gap between old traditions and new tech, and finally feeling like a true son of the soil."
+  ],
+  "arc_from": 0
+}
