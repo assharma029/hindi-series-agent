@@ -83,16 +83,17 @@
       "hook": "Will Michael's ambitious plan to light up the ancient haveli with electric fairy lights spark joy or trigger a village blackout?",
       "date": "2026-12-30",
       "words": 392,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "market",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/40e7989a5e4e419590180f039cecce02.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ef34c3d602b1474fb7f11b2e64c0a6e4.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/75516eba0d1344afabf4f9115ab72ac8.jpg"
-      },
-      "links": {}
+      "slot": "17h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/X5gma-3arTU",
+        "instagram": "https://www.instagram.com/reel/18024532388951231",
+        "threads": "https://www.threads.com/@gavmegora/post/Dhkoedpzz7Y",
+        "facebook": "https://www.facebook.com/1556855582952488"
+      }
     },
     {
       "n": 6,
