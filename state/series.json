@@ -75,6 +75,60 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhjJFtzBvFk",
         "facebook": "https://www.facebook.com/1698882714486122"
       }
+    },
+    {
+      "n": 5,
+      "title": "Michael's Potato Charades",
+      "summary": "Sent to buy potatoes in the village market with zero Hindi, Michael turns shopping into an impromptu game of charades, winning over Kamla Dadi and the Sarpanch with help from Raju the camel.",
+      "hook": "Will Michael's ambitious plan to light up the ancient haveli with electric fairy lights spark joy or trigger a village blackout?",
+      "date": "2026-12-30",
+      "words": 392,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "market",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/40e7989a5e4e419590180f039cecce02.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/ef34c3d602b1474fb7f11b2e64c0a6e4.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/75516eba0d1344afabf4f9115ab72ac8.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 6,
+      "title": "Haveli Lights Up, Village Goes Dark",
+      "summary": "Michael's ambitious plan to light up the ancient haveli with electric fairy lights causes a village blackout, leading to an unexpected and warm stargazing night with the neighbors.",
+      "hook": "With a village wedding tomorrow, how will Emma ever figure out how to drape a traditional Rajasthani saree?",
+      "date": "2026-12-30",
+      "words": 396,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "courtyard",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/b9b918d86a8a4a098427f2f6207cafaf.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f748a42c672b4930902a1160bbffb2a3.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1107525d2c114b18ae8301bb0f9f5c1d.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 7,
+      "title": "Six Yards of Silk",
+      "summary": "Emma gets tangled up in six yards of silk trying to drape a saree for a village wedding, but Kamla Dadi rescues her with masterly pleats, leaving the village mesmerised.",
+      "hook": "Can Michael convince a very stubborn sacred cow to vacate the haveli's front porch?",
+      "date": "2026-12-30",
+      "words": 335,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "haveli",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/e0e4a4c0f2a24b958f37b4e8e6e108a1.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1849040b155044e8be07bf5eca5cc319.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/33bcc97c29d04380883255edad4b2c03.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
