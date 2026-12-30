@@ -100,18 +100,19 @@
       "title": "Haveli Lights Up, Village Goes Dark",
       "summary": "Michael's ambitious plan to light up the ancient haveli with electric fairy lights causes a village blackout, leading to an unexpected and warm stargazing night with the neighbors.",
       "hook": "With a village wedding tomorrow, how will Emma ever figure out how to drape a traditional Rajasthani saree?",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "words": 396,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "courtyard",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/b9b918d86a8a4a098427f2f6207cafaf.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f748a42c672b4930902a1160bbffb2a3.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1107525d2c114b18ae8301bb0f9f5c1d.jpg"
-      },
-      "links": {}
+      "slot": "04h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/dRFUMxC8iKQ",
+        "instagram": "https://www.instagram.com/reel/18131231020926740",
+        "threads": "https://www.threads.com/@gavmegora/post/DhlyI7WBRj5",
+        "facebook": "https://www.facebook.com/1222594617089462"
+      }
     },
     {
       "n": 7,
