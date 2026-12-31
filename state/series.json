@@ -140,16 +140,17 @@
       "hook": "Can Michael ride a rickety village bicycle to town all alone to fetch an internet cable?",
       "date": "2026-12-31",
       "words": 350,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "courtyard",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/7ae29a12a5964783a430c78e151fcccf.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/0a1b8cc6c79c4b00b685a1bdad6caad8.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/83a54026037641948de872641b5a3cc7.jpg"
-      },
-      "links": {}
+      "slot": "18h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/aLlYYyImXI0",
+        "instagram": "https://www.instagram.com/reel/18039427124728163",
+        "threads": "https://www.threads.com/@gavmegora/post/DhnQZ3fRqeI",
+        "facebook": "https://www.facebook.com/2448934915917549"
+      }
     },
     {
       "n": 9,
