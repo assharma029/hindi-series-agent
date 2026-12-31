@@ -159,16 +159,17 @@
       "hook": "Can Michael and Emma learn authentic Rajasthani folk dance moves for the village school annual function without breaking their bones?",
       "date": "2026-12-31",
       "words": 334,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "haveli",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1b83a6bebcb44c01be947757a938d135.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/987fe4e0931e41a683fa16d837b9620e.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c1d2f73b594f47ae90e76a0b1534f945.jpg"
-      },
-      "links": {}
+      "slot": "23h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/IN1XzG5ISHg",
+        "instagram": "https://www.instagram.com/reel/18135216337845440",
+        "threads": "https://www.threads.com/@gavmegora/post/Dhn3BwNB10s",
+        "facebook": "https://www.facebook.com/1212162731332669"
+      }
     },
     {
       "n": 10,
