@@ -176,18 +176,19 @@
       "title": "The Haveli Ghoomar Challenge",
       "summary": "Coached by Kamla Dadi and the Sarpanch, Michael and Emma overcome their clunky footwork to perform an unforgettable Rajasthani folk dance at the school's annual function.",
       "hook": "Who is arriving from Mumbai on tomorrow's morning train to shake up Rampura village?",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "words": 351,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "courtyard",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1f715eb207514741bf82f8d29a9467f9.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/bcf4c587acb6440d813bd10bfab56c8a.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f12a49450fcc4339a3a90759b51099b1.jpg"
-      },
-      "links": {}
+      "slot": "03h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/V7sKUHxJZdI",
+        "instagram": "https://www.instagram.com/reel/17971441710250676",
+        "threads": "https://www.threads.com/@gavmegora/post/DhoRFXwhuYs",
+        "facebook": "https://www.facebook.com/1170746229178116"
+      }
     }
   ],
   "arc": [
