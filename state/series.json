@@ -1,0 +1,151 @@
+{
+  "episodes": [
+    {
+      "n": 1,
+      "title": "Michael's Great Village Adventure",
+      "summary": "Michael and his family arrive in their ancestral Rajasthani village, meet a grumpy Dadi, and accidentally promise the Sarpanch they can fix the village tube-well using corporate logic.",
+      "hook": "Will Michael's Seattle software flowchart actually fix a rusty Rajasthani village tube-well?",
+      "date": "2026-12-29",
+      "words": 332,
+      "status": "published",
+      "lead": "michael",
+      "setting": "haveli",
+      "slot": "12h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/FE2HBXwgQ_U",
+        "instagram": "https://www.instagram.com/reel/18175472404475003",
+        "threads": "https://www.threads.com/@gavmegora/post/DhhfIW5zWJH",
+        "facebook": "https://www.facebook.com/2665112607299643"
+      }
+    },
+    {
+      "n": 2,
+      "title": "The Great Tube-Well Disaster",
+      "summary": "Michael attempts to fix the village tube-well with a Seattle flowchart, leading to a watery disaster, warm chai from Dadi, and acceptance from the Sarpanch.",
+      "hook": "Can Michael survive a desi village cricket match without breaking a window?",
+      "date": "2026-12-29",
+      "words": 232,
+      "status": "published",
+      "lead": "michael",
+      "setting": "well",
+      "slot": "18h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/lFI3WkH2COk",
+        "instagram": "https://www.instagram.com/reel/18108020093454896",
+        "threads": "https://www.threads.com/@gavmegora/post/DhiI5pQh4Sc",
+        "facebook": "https://www.facebook.com/2284497855748664"
+      }
+    },
+    {
+      "n": 3,
+      "title": "Cricket and Classrooms in Rampura",
+      "summary": "Lily and Sam start their first day at the village school, where initial awkwardness dissolves into joy over cricket. Michael attempts a baseball swing, nearly shatters a window, but Raju the camel makes a miraculous catch, cementing the kids' bond with the village.",
+      "hook": "Will the haveli survive when sudden unseasonal monsoon clouds threaten their leaky roof?",
+      "date": "2026-12-29",
+      "words": 357,
+      "status": "published",
+      "lead": "michael",
+      "setting": "school",
+      "slot": "23h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/yDVgm9c7mWI",
+        "instagram": "https://www.instagram.com/reel/17895520773469072",
+        "threads": "https://www.threads.com/@gavmegora/post/DhitBCYtOOC",
+        "facebook": "https://www.facebook.com/1526488756096848"
+      }
+    },
+    {
+      "n": 4,
+      "title": "Monsoon Madness in Rampura",
+      "summary": "A heavy monsoon storm breaches the haveli roof, but Kamla Dadi and the entire village arrive uninvited with tarps, warm chai, and teamwork to save the day.",
+      "hook": "Will Michael survive buying potatoes in the village market with zero Hindi and pure sign language?",
+      "date": "2026-12-30",
+      "words": 221,
+      "status": "published",
+      "lead": "michael",
+      "setting": "haveli",
+      "slot": "03h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/PYnVNewqaAs",
+        "instagram": "https://www.instagram.com/reel/18150435364514989",
+        "threads": "https://www.threads.com/@gavmegora/post/DhjJFtzBvFk",
+        "facebook": "https://www.facebook.com/1698882714486122"
+      }
+    },
+    {
+      "n": 5,
+      "title": "Michael's Potato Charades",
+      "summary": "Sent to buy potatoes in the village market with zero Hindi, Michael turns shopping into an impromptu game of charades, winning over Kamla Dadi and the Sarpanch with help from Raju the camel.",
+      "hook": "Will Michael's ambitious plan to light up the ancient haveli with electric fairy lights spark joy or trigger a village blackout?",
+      "date": "2026-12-30",
+      "words": 392,
+      "status": "published",
+      "lead": "michael",
+      "setting": "market",
+      "slot": "17h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/X5gma-3arTU",
+        "instagram": "https://www.instagram.com/reel/18024532388951231",
+        "threads": "https://www.threads.com/@gavmegora/post/Dhkoedpzz7Y",
+        "facebook": "https://www.facebook.com/1556855582952488"
+      }
+    },
+    {
+      "n": 6,
+      "title": "Haveli Lights Up, Village Goes Dark",
+      "summary": "Michael's ambitious plan to light up the ancient haveli with electric fairy lights causes a village blackout, leading to an unexpected and warm stargazing night with the neighbors.",
+      "hook": "With a village wedding tomorrow, how will Emma ever figure out how to drape a traditional Rajasthani saree?",
+      "date": "2026-12-31",
+      "words": 396,
+      "status": "published",
+      "lead": "michael",
+      "setting": "courtyard",
+      "slot": "04h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/dRFUMxC8iKQ",
+        "instagram": "https://www.instagram.com/reel/18131231020926740",
+        "threads": "https://www.threads.com/@gavmegora/post/DhlyI7WBRj5",
+        "facebook": "https://www.facebook.com/1222594617089462"
+      }
+    },
+    {
+      "n": 7,
+      "title": "Six Yards of Silk",
+      "summary": "Emma gets tangled up in six yards of silk trying to drape a saree for a village wedding, but Kamla Dadi rescues her with masterly pleats, leaving the village mesmerised.",
+      "hook": "Can Michael convince a very stubborn sacred cow to vacate the haveli's front porch?",
+      "date": "2026-12-30",
+      "words": 335,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "haveli",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/e0e4a4c0f2a24b958f37b4e8e6e108a1.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1849040b155044e8be07bf5eca5cc319.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/33bcc97c29d04380883255edad4b2c03.jpg"
+      },
+      "links": {}
+    }
+  ],
+  "arc": [
+    "Michael accidentally offends the village head by trying to fix the ancient tube-well with corporate flowchart logic, leading to an emergency lesson in local diplomacy.",
+    "Emma attempts to bake a birthday cake for their daughter using only a traditional mud chulha, resulting in a glorious charcoal disaster and half the neighborhood showing up with sweets.",
+    "The kids join the local government school and struggle with Hindi greetings, eventually bonding with classmates over a shared, universal love of cricket.",
+    "A massive monsoon storm breaches the haveli's leaky roof, and the entire neighborhood arrives uninvited with tarps, warm chai, and unsolicited roof-repair advice.",
+    "Michael tries to buy groceries in the village market without knowing any Hindi, turning a simple potato purchase into an elaborate game of charades that wins him the grocer's affection.",
+    "The family prepares for Diwali, and Michael attempts to string decorative fairy lights around the courtyard, promptly blowing the village transformer and uniting the neighbors in a dark-night stargazing session.",
+    "Emma decides to learn how to drape a traditional saree for a local wedding, getting thoroughly entangled in six yards of silk until the neighborhood aunties step in for a rescue mission.",
+    "The local stray cow adopts the family's front porch as its personal living room, forcing Michael to negotiate a peaceful co-existence with a very stubborn bovine.",
+    "Michael attempts to ride a rented bicycle to the nearby town to buy router cables, getting hopelessly lost and rescued by the village postman on a scooter.",
+    "The children participate in the village school's annual dance drama, teaching their proud American parents how to properly bust a traditional Rajasthani folk dance move.",
+    "A visiting city-slicker cousin arrives from Mumbai with modern complaints, and the family finds themselves surprisingly defending the quiet charms and slow pace of their village life.",
+    "Michael helps the panchayat digitize their land records on his laptop, bridging the gap between old traditions and new tech, and finally feeling like a true son of the soil."
+  ],
+  "arc_from": 0
+}
