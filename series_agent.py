@@ -192,29 +192,40 @@ def prepare(count: int, bible: dict, cfg: dict, scfg: dict, keep_work: bool) -> 
 def publish_queued(bible: dict, cfg: dict, scfg: dict, platforms: set[str], keep_work: bool) -> int:
     """Post the oldest queued episode. If nothing is queued, make one now (slower, but the slot is never missed)."""
     mem = load_memory()
-    queued = [e for e in mem["episodes"] if e.get("status") == "queued" and e.get("queue", {}).get("video")]
-    if not queued:
-        log.warning("Nothing queued — rendering now instead (run `--prepare` earlier in the day to avoid this)")
-        return publish_now(bible, cfg, scfg, platforms, keep_work)
-    e = min(queued, key=lambda x: x["n"])
-    n, q = e["n"], e["queue"]
-    t0 = time.time()
     dl = ROOT / "output" / "series"
-    ep = json.loads(_download(q["json"], dl / f"ep{n:03d}.json").read_text(encoding="utf-8"))
-    slug = slugify(ep["title_en"])
-    out = _download(q["video"], dl / f"ep{n:03d}-{slug}.mp4")
-    thumb = _download(q["thumb"], out.with_suffix(".jpg")) if q.get("thumb") else out.with_suffix(".jpg")
+    while True:
+        queued = [e for e in mem["episodes"] if e.get("status") == "queued" and e.get("queue", {}).get("video")]
+        if not queued:
+            log.warning("Nothing queued — rendering now instead (run `--prepare` earlier in the day to avoid this)")
+            return publish_now(bible, cfg, scfg, platforms, keep_work)
+        e = min(queued, key=lambda x: x["n"])
+        n, q = e["n"], e["queue"]
+        try:
+            ep = json.loads(_download(q["json"], dl / f"ep{n:03d}.json").read_text(encoding="utf-8"))
+            slug = slugify(ep["title_en"])
+            out = _download(q["video"], dl / f"ep{n:03d}-{slug}.mp4")
+            thumb = _download(q["thumb"], out.with_suffix(".jpg")) if q.get("thumb") else out.with_suffix(".jpg")
+            break
+        except Exception as exc:  # noqa: BLE001
+            # the files are gone from the bucket (cleaned up by hand, or a crash after deletion): don't die on it
+            log.warning("queued episode %d is missing from the bucket (%s) — skipping it", n, str(exc)[:120])
+            e.update({"status": "lost", "queue": {}})
+            save_memory(mem)
+    t0 = time.time()
     from agent.utils import probe_duration
     video = {"path": out, "thumbnail": thumb, "duration": probe_duration(out), "width": 1080, "height": 1920}
     log.info("Publishing queued episode %d: %s", n, ep["title_en"])
     results = _publish(video, ep, bible, cfg, platforms, public_url=q["video"])
-    storage = PublicStorage()
-    for key in ("video", "json", "thumb"):
-        if q.get(key):
-            storage.delete(q[key])
     e.update({"status": "published", "queue": {}, "links": {r["platform"]: r["url"] for r in results},
               "date": datetime.now(IST).strftime("%Y-%m-%d"), "slot": datetime.now(IST).strftime("%Hh")})
     save_memory(mem)
+    storage = PublicStorage()
+    for key in ("video", "json", "thumb"):
+        if q.get(key):
+            try:
+                storage.delete(q[key])
+            except Exception as exc:  # noqa: BLE001
+                log.warning("could not delete %s: %s", q[key], str(exc)[:80])
     log.info("Episode %d published in %.0fs | %s", n, time.time() - t0, ", ".join(r["url"] for r in results) or "nothing published")
     return 0
 
