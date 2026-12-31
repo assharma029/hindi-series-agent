@@ -132,6 +132,60 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhmiKClyTV2",
         "facebook": "https://www.facebook.com/2273218793257604"
       }
+    },
+    {
+      "n": 8,
+      "title": "The Sacred Haveli Guest",
+      "summary": "A stubborn stray cow parks itself on the haveli's porch on a cold winter morning. Michael tries corporate tactics and toast, but Kamla Dadi and the Sarpanch teach him that village cattle respond only to respect, folded hands, and sweet jaggery.",
+      "hook": "Can Michael ride a rickety village bicycle to town all alone to fetch an internet cable?",
+      "date": "2026-12-31",
+      "words": 350,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "courtyard",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/7ae29a12a5964783a430c78e151fcccf.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/0a1b8cc6c79c4b00b685a1bdad6caad8.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/83a54026037641948de872641b5a3cc7.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 9,
+      "title": "Michael's Rickety Bicycle Mission",
+      "summary": "On New Year's Eve, Michael sets out on an ancient village bicycle to fetch an internet cable from the distant town, only to drop the chain and get lost in mustard fields. Rescued by Sarpanch on his sputtering scooter, Michael returns home safely to hot chai, working internet, and a surprise school dance challenge for the family.",
+      "hook": "Can Michael and Emma learn authentic Rajasthani folk dance moves for the village school annual function without breaking their bones?",
+      "date": "2026-12-31",
+      "words": 334,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "haveli",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1b83a6bebcb44c01be947757a938d135.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/987fe4e0931e41a683fa16d837b9620e.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c1d2f73b594f47ae90e76a0b1534f945.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 10,
+      "title": "The Haveli Ghoomar Challenge",
+      "summary": "Coached by Kamla Dadi and the Sarpanch, Michael and Emma overcome their clunky footwork to perform an unforgettable Rajasthani folk dance at the school's annual function.",
+      "hook": "Who is arriving from Mumbai on tomorrow's morning train to shake up Rampura village?",
+      "date": "2026-12-31",
+      "words": 351,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "courtyard",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1f715eb207514741bf82f8d29a9467f9.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/bcf4c587acb6440d813bd10bfab56c8a.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/f12a49450fcc4339a3a90759b51099b1.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
