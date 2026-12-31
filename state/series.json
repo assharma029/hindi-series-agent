@@ -119,18 +119,19 @@
       "title": "Six Yards of Silk",
       "summary": "Emma gets tangled up in six yards of silk trying to drape a saree for a village wedding, but Kamla Dadi rescues her with masterly pleats, leaving the village mesmerised.",
       "hook": "Can Michael convince a very stubborn sacred cow to vacate the haveli's front porch?",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "words": 335,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "haveli",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/e0e4a4c0f2a24b958f37b4e8e6e108a1.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/1849040b155044e8be07bf5eca5cc319.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/33bcc97c29d04380883255edad4b2c03.jpg"
-      },
-      "links": {}
+      "slot": "11h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/IDVdJk8Cz4g",
+        "instagram": "https://www.instagram.com/reel/18128116405982393",
+        "threads": "https://www.threads.com/@gavmegora/post/DhmiKClyTV2",
+        "facebook": "https://www.facebook.com/2273218793257604"
+      }
     }
   ],
   "arc": [
