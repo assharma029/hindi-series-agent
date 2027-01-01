@@ -214,18 +214,19 @@
       "title": "Michael's Big Camel Race",
       "summary": "On New Year morning, Michael participates in the village camel race on Raju. After a funny pitstop for carrots, Michael and Raju secure second place and win the hearts of Rampura.",
       "hook": "Can Michael use his software skills to help Sarpanch digitize ancient village records tomorrow?",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "words": 335,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "?",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/5c1f12f99f5c49e3921de3f6c490b93a.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/9657d38264d0439cb3139a381a62ff95.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/68ae984e953b4b06a6f4b5eafe1ef15d.jpg"
-      },
-      "links": {}
+      "slot": "00h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/c2kqSh972vo",
+        "instagram": "https://www.instagram.com/reel/18226706464350375",
+        "threads": "https://www.threads.com/@gavmegora/post/DhqczAMhNPO",
+        "facebook": "https://www.facebook.com/2279901722870959"
+      }
     },
     {
       "n": 13,
