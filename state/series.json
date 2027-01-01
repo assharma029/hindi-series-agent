@@ -233,18 +233,19 @@
       "title": "Michael's Organic Compost Challenge",
       "summary": "Michael attempts to build a modern composting bin in his haveli garden, but Kamla Dadi and Sarpanch Bhanwar Singh teach him the time-tested traditional Rajasthani methods instead.",
       "hook": "Can Michael use his software skills to help Sarpanch digitize ancient village records tomorrow?",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "words": 269,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "haveli",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c97a0408d2ca4a0abd8fe8d305e1b8d9.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/626e541f229148daaa51e1936a14209a.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/130b03e2ca094acb8c762d224030a005.jpg"
-      },
-      "links": {}
+      "slot": "03h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/MpUdiJRUqNg",
+        "instagram": "https://www.instagram.com/reel/18237849340330336",
+        "threads": "https://www.threads.com/@gavmegora/post/Dhq38wes0-X",
+        "facebook": "https://www.facebook.com/2010491396775632"
+      }
     }
   ],
   "arc": [
