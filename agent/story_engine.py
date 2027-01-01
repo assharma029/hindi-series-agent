@@ -93,15 +93,54 @@ def _call(prompt: str, cfg: dict) -> str:
             except Exception as e:  # noqa: BLE001
                 last = e
                 log.warning("%s/%s attempt %d failed: %s", name, model, attempt + 1, str(e)[:160])
-                if "quota" in str(e).lower() or "exhausted" in str(e).lower():
+                msg = str(e).lower()
+                if "quota" in msg or "exhausted" in msg:
                     break  # daily quota gone — no point retrying this model
-                time.sleep(20 if "429" in str(e) else 3)
+                # 503 "high demand" spikes usually clear within a minute; the main model writes far better
+                # episodes than the fallbacks, so wait for it rather than dropping to lite/groq at once.
+                time.sleep(20 if "429" in msg else (25 if ("503" in msg or "demand" in msg or "overloaded" in msg) else 3))
     raise RuntimeError(f"No LLM available: {last}")
+
+
+def _repair_json(text: str) -> str:
+    """Fix the mistakes small models make: curly quotes, trailing commas, single-quoted keys,
+    and unescaped double quotes inside dialogue strings."""
+    text = text.replace("\u201c", '"').replace("\u201d", '"').replace("\u2018", "'").replace("\u2019", "'")
+    text = re.sub(r",\s*([}\]])", r"\1", text)                      # trailing commas
+    text = re.sub(r"([{,]\s*)'([A-Za-z_][A-Za-z0-9_]*)'\s*:", r'\1"\2":', text)   # 'key': -> "key":
+    text = re.sub(r"(:\s*)'([^'\"\n]*)'(\s*[,}\]])", r'\1"\2"\3', text)          # : 'value' -> : "value"
+    out, in_str, i = [], False, 0
+    while i < len(text):
+        c = text[i]
+        if in_str:
+            if c == "\\" and i + 1 < len(text):
+                out.append(c + text[i + 1]); i += 2; continue
+            if c == '"':
+                rest = text[i + 1:i + 40].lstrip()
+                if rest[:1] in (",", "}", "]", ":", ""):       # a real closing quote
+                    in_str = False
+                else:                                        # a quote inside dialogue -> escape it
+                    out.append('\\"'); i += 1; continue
+            elif c == "\n":
+                out.append("\\n"); i += 1; continue
+        elif c == '"':
+            in_str = True
+        out.append(c); i += 1
+    return "".join(out)
 
 
 def _json(raw: str) -> dict:
     raw = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
-    return json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+    body = raw[raw.find("{"): raw.rfind("}") + 1]
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError as e:
+        try:
+            data = json.loads(_repair_json(body))
+            log.warning("JSON repaired (%s)", str(e)[:80])
+            return data
+        except json.JSONDecodeError:
+            raise e
 
 
 def plan_arc(bible: dict, memory: dict, cfg: dict) -> list[str]:
@@ -133,7 +172,8 @@ def write_episode(bible: dict, memory: dict, cfg: dict) -> dict:
         prompt += ("\n\nLESSONS FROM THIS SERIES' OWN PAST EPISODES (measured on real viewers; follow them):\n- "
                    + "\n- ".join(learned))
     valid_speakers = set(bible["characters"].keys())
-    for attempt in range(3):
+    drafts = 4
+    for attempt in range(drafts):
         try:
             ep = _json(_call(prompt, cfg))
             scenes = ep.get("scenes") or []
@@ -155,9 +195,9 @@ def write_episode(bible: dict, memory: dict, cfg: dict) -> dict:
                 sc["caption_en"] = str(sc.get("caption_en", "")).strip()[:120]
             words = sum(word_count(l["text"]) for sc in scenes for l in sc["lines"])
             wmax, wmin = bible["target_words_max"], bible["target_words_min"]
-            if words > wmax * 1.15 and attempt < 2:
+            if words > wmax * 1.15 and attempt < drafts - 1:
                 raise ValueError(f"too long: {words} words (max {wmax})")
-            if words < wmin * 0.7 and attempt < 2:  # a 170-word episode makes a 90 s video — ask for a fuller one
+            if words < wmin * 0.7 and attempt < drafts - 1:  # a 170-word episode makes a 90 s video — ask for a fuller one
                 raise ValueError(f"too short: {words} words (min {wmin})")
             if words > wmax * 1.15:  # last attempt: trim lines from the end of each scene, round-robin
                 while words > wmax and any(len(sc["lines"]) > 1 for sc in scenes):
@@ -178,5 +218,7 @@ def write_episode(bible: dict, memory: dict, cfg: dict) -> dict:
             prompt += (f"\n\nIMPORTANT: return the complete JSON exactly in the shape requested. The previous draft was rejected "
                        f"({str(e)[:80]}). Keep TOTAL spoken words between {bible['target_words_min']} and {bible['target_words_max']} — "
                        f"count them. " + ("Add more dialogue and detail to every scene." if "too short" in str(e)
+                                           else "Only straight double quotes for JSON; inside spoken text use NO double quotes "
+                                                "(use single quotes). No trailing commas." if isinstance(e, (json.JSONDecodeError, ValueError)) and "short" not in str(e) and "long" not in str(e)
                                            else "Shorter lines, fewer lines per scene."))
     raise RuntimeError("Could not get a valid episode from the writer.")
