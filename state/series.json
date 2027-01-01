@@ -197,16 +197,17 @@
       "hook": "Will Michael and Raju actually win the village camel race tomorrow against local champions?",
       "date": "2027-01-01",
       "words": 331,
-      "status": "queued",
+      "status": "published",
       "lead": "michael",
       "setting": "courtyard",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/55fa1c1689e4429d9a5a037105afe40a.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/d8c4fb187e214dd89978487592133961.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/66b76f2a01b848b88c17efa298ec5b86.jpg"
-      },
-      "links": {}
+      "slot": "18h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/wi5CGTYxiRU",
+        "instagram": "https://www.instagram.com/reel/18106417115407553",
+        "threads": "https://www.threads.com/@gavmegora/post/Dhp4U9PSKju",
+        "facebook": "https://www.facebook.com/1051617057994712"
+      }
     },
     {
       "n": 12,
