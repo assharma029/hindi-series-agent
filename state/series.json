@@ -189,21 +189,75 @@
         "threads": "https://www.threads.com/@gavmegora/post/DhoRFXwhuYs",
         "facebook": "https://www.facebook.com/1170746229178116"
       }
+    },
+    {
+      "n": 11,
+      "title": "City Cousin in Rampura",
+      "summary": "Mumbai city cousin Rohan arrives with urban complaints, but Dadi, Raju, and the warmth of village life slowly win him over.",
+      "hook": "Will Michael and Raju actually win the village camel race tomorrow against local champions?",
+      "date": "2027-01-01",
+      "words": 331,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "courtyard",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/55fa1c1689e4429d9a5a037105afe40a.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/d8c4fb187e214dd89978487592133961.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/66b76f2a01b848b88c17efa298ec5b86.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 12,
+      "title": "Michael's Big Camel Race",
+      "summary": "On New Year morning, Michael participates in the village camel race on Raju. After a funny pitstop for carrots, Michael and Raju secure second place and win the hearts of Rampura.",
+      "hook": "Can Michael use his software skills to help Sarpanch digitize ancient village records tomorrow?",
+      "date": "2027-01-01",
+      "words": 335,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "?",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/5c1f12f99f5c49e3921de3f6c490b93a.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/9657d38264d0439cb3139a381a62ff95.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/68ae984e953b4b06a6f4b5eafe1ef15d.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 13,
+      "title": "Michael's Organic Compost Challenge",
+      "summary": "Michael attempts to build a modern composting bin in his haveli garden, but Kamla Dadi and Sarpanch Bhanwar Singh teach him the time-tested traditional Rajasthani methods instead.",
+      "hook": "Can Michael use his software skills to help Sarpanch digitize ancient village records tomorrow?",
+      "date": "2027-01-01",
+      "words": 269,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "haveli",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c97a0408d2ca4a0abd8fe8d305e1b8d9.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/626e541f229148daaa51e1936a14209a.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/130b03e2ca094acb8c762d224030a005.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
-    "Michael accidentally offends the village head by trying to fix the ancient tube-well with corporate flowchart logic, leading to an emergency lesson in local diplomacy.",
-    "Emma attempts to bake a birthday cake for their daughter using only a traditional mud chulha, resulting in a glorious charcoal disaster and half the neighborhood showing up with sweets.",
-    "The kids join the local government school and struggle with Hindi greetings, eventually bonding with classmates over a shared, universal love of cricket.",
-    "A massive monsoon storm breaches the haveli's leaky roof, and the entire neighborhood arrives uninvited with tarps, warm chai, and unsolicited roof-repair advice.",
-    "Michael tries to buy groceries in the village market without knowing any Hindi, turning a simple potato purchase into an elaborate game of charades that wins him the grocer's affection.",
-    "The family prepares for Diwali, and Michael attempts to string decorative fairy lights around the courtyard, promptly blowing the village transformer and uniting the neighbors in a dark-night stargazing session.",
-    "Emma decides to learn how to drape a traditional saree for a local wedding, getting thoroughly entangled in six yards of silk until the neighborhood aunties step in for a rescue mission.",
-    "The local stray cow adopts the family's front porch as its personal living room, forcing Michael to negotiate a peaceful co-existence with a very stubborn bovine.",
-    "Michael attempts to ride a rented bicycle to the nearby town to buy router cables, getting hopelessly lost and rescued by the village postman on a scooter.",
-    "The children participate in the village school's annual dance drama, teaching their proud American parents how to properly bust a traditional Rajasthani folk dance move.",
-    "A visiting city-slicker cousin arrives from Mumbai with modern complaints, and the family finds themselves surprisingly defending the quiet charms and slow pace of their village life.",
-    "Michael helps the panchayat digitize their land records on his laptop, bridging the gap between old traditions and new tech, and finally feeling like a true son of the soil."
+    "Ep 13: Michael tries to build a modern composting bin for the haveli's garden, but local cows critique his organic methods.",
+    "Ep 14: Emma sets up an English-Hindi conversational tea circle with the village women, resulting in humorous translation blunders.",
+    "Ep 15: Lily and Sam lose their pet cricket bat and must build a replacement using local bamboo with the help of village elders.",
+    "Ep 16: A sudden heatwave leaves the village thirsty, prompting Michael to organize an eco-friendly community stepwell cleaning drive.",
+    "Ep 17: Michael attempts to bake an American apple pie in the earthen chulha, producing a delightfully smoky local delicacy instead.",
+    "Ep 18: The family participates in the vibrant kite-flying festival of Makar Sankranti, where Sam's rookie kite defeats the Sarpanch's legendary flyer.",
+    "Ep 19: Emma curates an outdoor neighborhood movie night using a projector, and the village treats the American rom-com like an action blockbuster.",
+    "Ep 20: Michael tries to fix the haveli's ancient wooden doors with modern power tools, but ends up needing the village carpenter's old-school hands.",
+    "Ep 21: Lily and Sam enter the village school painting competition, capturing the colorful soul of Rampura through their naïve artistic lens.",
+    "Ep 22: Kamla Dadi challenges Michael to a traditional pickle-making showdown, teaching him patience and the secret art of Sun-dried spices.",
+    "Ep 23: The family organizes a friendly neighborhood kabaddi match, and Michael discovers his corporate teamwork skills surprisingly apply to the sport.",
+    "Ep 24: On Holi, the entire village covers the American family in vibrant gulal, cementing their permanent place in the heart of Rampura."
   ],
-  "arc_from": 0
+  "arc_from": 12
 }
