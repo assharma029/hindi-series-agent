@@ -254,16 +254,17 @@
       "hook": "Lily and Sam realize their favorite cricket bat has mysteriously vanished right before a big neighborhood match!",
       "date": "2027-01-02",
       "words": 396,
-      "status": "queued",
+      "status": "published",
       "lead": "emma",
       "setting": "courtyard",
-      "slot": "",
-      "queue": {
-        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2a19cc196fad426cad3d82825ab1bbe3.mp4",
-        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/4362854ffbc44b549c4b7dd608b4889b.json",
-        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/cf81abc15d9c4ae5953eaf371141e57f.jpg"
-      },
-      "links": {}
+      "slot": "17h",
+      "queue": {},
+      "links": {
+        "youtube": "https://youtu.be/HJh43AHGqZw",
+        "instagram": "https://www.instagram.com/reel/17975824212204796",
+        "threads": "https://www.threads.com/@gavmegora/post/DhsTeVuu3Qc",
+        "facebook": "https://www.facebook.com/1960470318701209"
+      }
     },
     {
       "n": 15,
