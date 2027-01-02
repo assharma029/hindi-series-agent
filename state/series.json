@@ -246,6 +246,60 @@
         "threads": "https://www.threads.com/@gavmegora/post/Dhq38wes0-X",
         "facebook": "https://www.facebook.com/2010491396775632"
       }
+    },
+    {
+      "n": 14,
+      "title": "Chai, Charcha, and Chuckles",
+      "summary": "Emma hosts a humorous English-Hindi tea circle in the haveli courtyard. Between Michael confusing butter with monkeys, the Sarpanch dubbing himself a lion, and Emma turning kachoris into biting monsters, the neighbors share heartwarming laughter over chai.",
+      "hook": "Lily and Sam realize their favorite cricket bat has mysteriously vanished right before a big neighborhood match!",
+      "date": "2027-01-02",
+      "words": 396,
+      "status": "queued",
+      "lead": "emma",
+      "setting": "courtyard",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/2a19cc196fad426cad3d82825ab1bbe3.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/4362854ffbc44b549c4b7dd608b4889b.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/cf81abc15d9c4ae5953eaf371141e57f.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 15,
+      "title": "The Great Bamboo Bat Mystery",
+      "summary": "Lily and Sam lose their cricket bat, but with Kamla Dadi and the Sarpanch's help, they craft a sturdy new one from local bamboo.",
+      "hook": "Will the handmade bamboo bat lead the kids to victory in the big village cricket match?",
+      "date": "2027-01-02",
+      "words": 243,
+      "status": "queued",
+      "lead": "lily",
+      "setting": "haveli",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/badb91ff2f5e454685ae91464e233234.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/b6e4f3cd963f4a228a32270846ffd0b4.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/171c36fa46134d488766cfd104ea128e.jpg"
+      },
+      "links": {}
+    },
+    {
+      "n": 16,
+      "title": "The Bamboo Bat Match",
+      "summary": "Lily and Sam test their handmade bamboo bat in a thrilling village cricket match against Sarpanch Bhanwar Singh. With Michael causing chaos as an American-style umpire, Lily hits a miraculous boundary into Kamla Dadi's vegetable basket to seal victory for the kids.",
+      "hook": "Will Michael's grand plan to bake a traditional American apple pie inside a rustic earthen chulha end in delicious triumph or smoky disaster?",
+      "date": "2027-01-02",
+      "words": 353,
+      "status": "queued",
+      "lead": "michael",
+      "setting": "?",
+      "slot": "",
+      "queue": {
+        "video": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/c9f658261c8c48f395984bebfb052496.mp4",
+        "json": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/21512cd864984377a4bac7769cbe6651.json",
+        "thumb": "https://ywbzrodtaiiapnzajwih.storage.supabase.co/storage/v1/object/public/reels/queue/7fc0071cbdbf4ca0a2e0cc4f6eeea033.jpg"
+      },
+      "links": {}
     }
   ],
   "arc": [
